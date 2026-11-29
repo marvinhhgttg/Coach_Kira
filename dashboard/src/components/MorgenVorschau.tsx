@@ -57,7 +57,10 @@ export function MorgenVorschau({ tage, basis, erstellt }: { tage: VbTag[]; basis
   }
   const wt = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][m.getDay()];
   return (
-    <div className="mt-4 rounded-md border border-accent/40 border-l-4 border-l-accent bg-accent/5 p-3" data-testid="morgen-vorschau">
+    <div className="mt-5" data-testid="morgen-teil">
+    <h2 className="story-h2">Morgen</h2>
+    <p className="story-unter mb-2">Was ist geplant, und was passt zu deiner projizierten Erholung?</p>
+    <div className="rounded-md border border-accent/40 border-l-4 border-l-accent bg-accent/5 p-3" data-testid="morgen-vorschau">
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-sm font-semibold text-ink">Ausblick morgen · {wt} {m.getDate()}.{String(m.getMonth() + 1).padStart(2, '0')}.</span>
         {vote && <span className={`text-xs font-semibold ${FARBE[vote]}`}>erwartet {VOTE_LABEL[vote]}</span>}
@@ -68,6 +71,7 @@ export function MorgenVorschau({ tage, basis, erstellt }: { tage: VbTag[]; basis
       {rat && <p className={`mt-0.5 text-xs ${rat.ton}`}>{rat.text}</p>}
       {gruende.length > 0 && <p className="mt-0.5 text-2xs text-ink-dim tnum">{gruende.join(' · ')}</p>}
       <p className="mt-0.5 text-2xs text-ink-dim">Vorschau aus Kiras Vorausblick{erstellt && /^\d{4}-\d{2}-\d{2}/.test(erstellt) ? ` (Stand ${erstellt.slice(8, 10)}.${erstellt.slice(5, 7)}. ${erstellt.slice(11, 16)})` : ''} – das echte Votum kommt morgen früh aus deinen Morgenwerten.</p>
+    </div>
     </div>
   );
 }
