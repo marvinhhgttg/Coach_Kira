@@ -8,6 +8,8 @@ import Toybox.Time.Gregorian;
 module KiraHilfen {
     function farbe(stufe) as Number {
         if (stufe == null) { return 0x888888; }
+        // 29.11.2026: Quality = Blau (Garmin-Spektrum über Grün) – fehlte, daher war Quality grau
+        if (stufe.equals("blau") || stufe.equals("lila")) { return 0x3FA0F0; }
         if (stufe.equals("gruen")) { return 0x2ECC71; }
         if (stufe.equals("gelb")) { return 0xF1C40F; }
         if (stufe.equals("orange")) { return 0xE67E22; }

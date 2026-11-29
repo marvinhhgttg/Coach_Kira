@@ -47,7 +47,7 @@ module KiraX {
     function farbeStufe(s) as Number {
         if (s == null) { return Graphics.COLOR_WHITE; }
         var t = s.toString();
-        return t.equals("gruen") ? KiraSkala.GRUEN : t.equals("gelb") ? 0xE8C547 : t.equals("orange") ? KiraSkala.ORANGE : t.equals("rot") ? KiraSkala.ROT : Graphics.COLOR_WHITE;
+        return t.equals("blau") ? 0x3FA0F0 : t.equals("gruen") ? KiraSkala.GRUEN : t.equals("gelb") ? 0xE8C547 : t.equals("orange") ? KiraSkala.ORANGE : t.equals("rot") ? KiraSkala.ROT : Graphics.COLOR_WHITE;
     }
 
     // Absatz über mehrere Zeilen, mittig; gibt nächste y-Position zurück
