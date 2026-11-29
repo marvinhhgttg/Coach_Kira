@@ -9,18 +9,24 @@ import {
   type ETag,
 } from '../lib/recoveryPrice';
 import { fetchExtras, type ExtraItem } from '../lib/extras';
+import { MorgenVorschau, type VbTag } from './MorgenVorschau';
 
 // ── Typdefinitionen (aus VorausblickTile-Vorlage) ───────────────────────
 interface TagPrognose {
   datum: string;
   tag: string;
   last?: number;
+  atl?: number;
+  ctl?: number;
+  acwr?: number;
+  fest?: boolean;
   sport: string;
   zone: string;
   bereitschaft?: number;
 }
 
 interface PrognoseDaten {
+  erstellt?: string;
   vorausblick: {
     tage: TagPrognose[];
   };
@@ -136,6 +142,9 @@ export function ErholungsuhrTile() {
     }
   }
 
+  // 29.11.2026: Vorschau auf morgen (in allen Varianten unten angehängt)
+  const morgenTeil = <MorgenVorschau tage={(prognoseData?.[0]?.data?.vorausblick.tage || []) as VbTag[]} basis={basis} erstellt={prognoseData?.[0]?.data?.erstellt} />;
+
   if (loading || prognoseLoading) {
     return <div className="panel-raised p-4"><p className="text-sm text-ink-dim">Erholungsuhr lädt…</p></div>;
   }
@@ -174,6 +183,7 @@ export function ErholungsuhrTile() {
           ))}
         </div>
         <p className="mt-1 text-2xs text-ink-dim">Tage bis die Bereitschaft wieder höchstens 3 Punkte unter deinem 28-Tage-Schnitt liegt (Median, ohne Krankheitstage).</p>
+        {morgenTeil}
       </div>
     );
   }
@@ -245,6 +255,7 @@ export function ErholungsuhrTile() {
             </div>
           </div>
         )}
+        {morgenTeil}
       </div>
     );
   }
@@ -275,6 +286,7 @@ export function ErholungsuhrTile() {
           ))}
         </div>
       )}
+      {morgenTeil}
     </div>
   );
 }
