@@ -11,6 +11,7 @@ import { SchlafkontoTile } from '../components/SchlafkontoTile';
 import { AutoBanner, AutomatikTile } from '../components/AutomatikTile';
 import { VorausblickTile } from '../components/VorausblickTile';
 import { ErholungsuhrTile } from '../components/ErholungsuhrTile';
+import { MorgenTile } from '../components/MorgenVorschau';
 import {
   fetchStatus,
   fetchStatusAiAnalysis,
@@ -523,12 +524,28 @@ export function CommandCenter({
         proxyAuthenticated={proxy.authenticated}
         fokusRechts={<GarminNachtTile />}
         nachFokus={
-          <StorySection id="gestern" titel="Gestern" unter="Was hast du gemacht, und wie schnell bist du davon erholt?">
-            <StoryGrid>
-              <GarminGesternTile />
-              <ErholungsuhrTile />
-            </StoryGrid>
-          </StorySection>
+          <section className="story-section" data-testid="story-gestern">
+            {/* 29.11.2026: Gestern und Morgen nebeneinander, jede Spalte mit eigener Überschrift auf gleicher Höhe */}
+            <div className="grid gap-4 grid-cols-[minmax(0,1fr)] lg:grid-cols-2">
+              <div className="flex flex-col min-w-0">
+                <div className="mb-3">
+                  <h2 className="story-h2">Gestern</h2>
+                  <p className="story-unter">Was hast du gemacht?</p>
+                </div>
+                <div className="flex-1 [&>*]:h-full"><GarminGesternTile /></div>
+              </div>
+              <div className="flex flex-col min-w-0" data-testid="story-morgen">
+                <div className="mb-3">
+                  <h2 className="story-h2">Morgen</h2>
+                  <p className="story-unter">Was ist geplant, und was passt zu deiner projizierten Erholung?</p>
+                </div>
+                <div className="flex flex-1 flex-col gap-4">
+                  <MorgenTile />
+                  <div className="flex-1 [&>*]:h-full"><ErholungsuhrTile /></div>
+                </div>
+              </div>
+            </div>
+          </section>
         }
         nachWoche={
           <>

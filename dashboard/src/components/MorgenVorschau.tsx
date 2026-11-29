@@ -4,7 +4,10 @@
  * Erwartetes Votum mit denselben Regeln wie das Tagesvotum (Readiness-Basis, ACWR-Deckel aus src/kern),
  * Soll-Rahmen mit lastEmpfehlung (Kern). Es ist eine Vorschau – das echte Votum kommt morgen früh aus den Morgenwerten.
  */
+import { useEffect, useState } from 'react';
 import { lastEmpfehlung } from '../kern/soll';
+import { ladeTage } from '../lib/recoveryPrice';
+import { fetchExtras } from '../lib/extras';
 import { useErfahrung } from '../lib/useErfahrung';
 import { ACWR_HIGH, ACWR_WARN, VOTE_LABEL, VOTE_ORDER, type Vote } from '../kern/votumRegeln';
 
@@ -57,10 +60,7 @@ export function MorgenVorschau({ tage, basis, erstellt }: { tage: VbTag[]; basis
   }
   const wt = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][m.getDay()];
   return (
-    <div className="mt-5" data-testid="morgen-teil">
-    <h2 className="story-h2">Morgen</h2>
-    <p className="story-unter mb-2">Was ist geplant, und was passt zu deiner projizierten Erholung?</p>
-    <div className="rounded-md border border-accent/40 border-l-4 border-l-accent bg-accent/5 p-3" data-testid="morgen-vorschau">
+    <div className="panel-raised p-4 border-l-4 border-l-accent" data-testid="morgen-vorschau">
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-sm font-semibold text-ink">Ausblick morgen · {wt} {m.getDate()}.{String(m.getMonth() + 1).padStart(2, '0')}.</span>
         {vote && <span className={`text-xs font-semibold ${FARBE[vote]}`}>erwartet {VOTE_LABEL[vote]}</span>}
@@ -72,6 +72,37 @@ export function MorgenVorschau({ tage, basis, erstellt }: { tage: VbTag[]; basis
       {gruende.length > 0 && <p className="mt-0.5 text-2xs text-ink-dim tnum">{gruende.join(' · ')}</p>}
       <p className="mt-0.5 text-2xs text-ink-dim">Vorschau aus Kiras Vorausblick{erstellt && /^\d{4}-\d{2}-\d{2}/.test(erstellt) ? ` (Stand ${erstellt.slice(8, 10)}.${erstellt.slice(5, 7)}. ${erstellt.slice(11, 16)})` : ''} – das echte Votum kommt morgen früh aus deinen Morgenwerten.</p>
     </div>
-    </div>
   );
+}
+
+/** Basis = Ø Bereitschaft der letzten 28 Tage vor heute (ohne Krankheitstage) – wie in der Erholungsuhr. */
+function basisAus(tage: { krank?: boolean; readiness?: number | null }[]): number {
+  const xs: number[] = [];
+  for (let i = tage.length - 2; i >= 0 && xs.length < 28; i--) {
+    const t = tage[i];
+    if (t.krank || t.readiness == null) continue;
+    xs.push(t.readiness);
+  }
+  return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : NaN;
+}
+
+/** 29.11.2026: eigenständige Kachel für die Spalte „Morgen“ neben „Gestern“. */
+export function MorgenTile() {
+  const [d, setD] = useState<{ tage: VbTag[]; basis: number; erstellt?: string } | null | 'laden'>('laden');
+  useEffect(() => {
+    let ab = false;
+    (async () => {
+      try {
+        const [t, it] = await Promise.all([ladeTage().catch(() => []), fetchExtras<any>('prognose', 1)]);
+        const pg = it?.[0]?.data;
+        if (!ab) setD(pg?.vorausblick?.tage ? { tage: pg.vorausblick.tage, basis: basisAus(t as any), erstellt: pg.erstellt } : null);
+      } catch { if (!ab) setD(null); }
+    })();
+    return () => { ab = true; };
+  }, []);
+  if (d === 'laden') return <div className="panel-raised p-4"><p className="text-sm text-ink-dim">Ausblick lädt…</p></div>;
+  const leer = <div className="panel-raised p-4"><p className="text-sm text-ink-dim">Für morgen liegt noch kein Vorausblick vom Mac vor.</p></div>;
+  const m = new Date(); m.setDate(m.getDate() + 1);
+  if (!d || !d.tage.some((t) => t.datum.slice(0, 10) === m.toLocaleDateString('sv-SE'))) return leer;
+  return <MorgenVorschau tage={d.tage} basis={d.basis} erstellt={d.erstellt} />;
 }
