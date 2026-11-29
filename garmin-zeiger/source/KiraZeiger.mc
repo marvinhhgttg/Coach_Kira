@@ -36,7 +36,7 @@ const ORANGE = 0xFF9A1F;
 const GRAU = 0x8A8A8A;
 const SPUR = 0x2A2A2A;
 const VOTE_FARBE = {
-    "PUSH" => 0x2ECC71, "TRAIN" => 0x2ECC71, "QUAL" => 0x2ECC71, "EASY" => 0xF1C40F, "REST" => 0xE74C3C
+    "PUSH" => 0x3FA0F0, "TRAIN" => 0x2ECC71, "QUAL" => 0x3FA0F0, "EASY" => 0xF1C40F, "REST" => 0xE74C3C
 };
 
 class KiraZeiger extends WatchUi.WatchFace {
