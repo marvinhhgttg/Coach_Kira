@@ -51,14 +51,15 @@ export function MorgenVorschau({ tage, basis, erstellt }: { tage: VbTag[]; basis
     const ueberRahmen = rahmen && (morgen.last ?? 0) > rahmen.max && rahmen.max > 0;
     if (plan === 'REST') rat = { text: vote === 'REST' ? 'Ruhetag passt.' : `Ruhetag geplant – dein Körper könnte ${VOTE_LABEL[vote]} vertragen, Ruhe ist trotzdem in Ordnung.`, ton: 'text-ink' };
     else if (zuViel && vote === 'REST') rat = { text: 'Eher Ruhetag oder 20–30 min Mobility – die geplante Einheit lieber verschieben.', ton: 'text-orange-300' };
-    else if (zuViel || ueberRahmen) rat = { text: `Eher ${VOTE_LABEL[vote]}${rahmen && rahmen.max > 0 ? `: ${rahmen.min}–${rahmen.max} ESS` : ''}${zuViel && plan !== 'EASY' ? ' in Z1–Z2' : ''} – Plan kürzen oder mit einem lockeren Tag tauschen.`, ton: 'text-orange-300' };
+    else if (zuViel) rat = { text: `Eher ${VOTE_LABEL[vote]}${rahmen && rahmen.max > 0 ? `: ${rahmen.min}–${rahmen.max} ESS` : ''}${vote === 'EASY' ? ' in Z1–Z2' : ''} – Plan entschärfen oder mit einem lockeren Tag tauschen.`, ton: 'text-orange-300' };
+    else if (ueberRahmen) rat = { text: `Intensität passt, nur etwas zu lang: auf ${rahmen!.min}–${rahmen!.max} ESS kürzen.`, ton: 'text-yellow-300' };
     else rat = { text: `Plan passt zum erwarteten Votum${rahmen && rahmen.max > 0 ? ` (Rahmen ${rahmen.min}–${rahmen.max} ESS)` : ''}.`, ton: 'text-green-300' };
   }
   const wt = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][m.getDay()];
   return (
-    <div className="mt-3 border-t border-border pt-2" data-testid="morgen-vorschau">
+    <div className="mt-4 rounded-md border border-accent/40 border-l-4 border-l-accent bg-accent/5 p-3" data-testid="morgen-vorschau">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="label">Morgen · {wt} {m.getDate()}.{String(m.getMonth() + 1).padStart(2, '0')}.</span>
+        <span className="text-sm font-semibold text-ink">Ausblick morgen · {wt} {m.getDate()}.{String(m.getMonth() + 1).padStart(2, '0')}.</span>
         {vote && <span className={`text-xs font-semibold ${FARBE[vote]}`}>erwartet {VOTE_LABEL[vote]}</span>}
       </div>
       <p className="mt-1 text-xs text-ink tnum">
