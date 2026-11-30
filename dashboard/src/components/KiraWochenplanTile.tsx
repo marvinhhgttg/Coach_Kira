@@ -206,7 +206,12 @@ export function KiraWochenplanTile({
     for (let d = monday(sim[0].date); d < sim[0].date; d = addDays(d, 1)) x += lp.istWoche[d] ?? 0;
     return x;
   }, [lp, sim]);
-  const sportsAllowed = useMemo(() => Array.from(new Set([...BASIS_SPORT, ...sports.filter(Boolean)])), [sports]);
+  // 30.11.2026: Kira nutzt die vorgegebenen Sportarten aus dem Plan (Sport je Tag bleibt, Off-Tage nur mit diesen Sportarten)
+  const vorgabeSportarten = useMemo(() => Array.from(new Set(sports.filter((x) => x && !/^(off|rest|ruhe|-)$/i.test(x.trim())))), [sports]);
+  const sportsAllowed = useMemo(
+    () => (vorgabeSportarten.length ? [...vorgabeSportarten, 'Off'] : Array.from(new Set([...BASIS_SPORT, ...sports.filter(Boolean)]))),
+    [sports, vorgabeSportarten],
+  );
   const simulate = useCallback((l: number[], z: string[]) => simulateWith(l, z) as unknown as LoopSimRow[], [simulateWith]);
   const check = useCallback(
     (rows: LoopSimRow[]) => {
@@ -247,7 +252,7 @@ export function KiraWochenplanTile({
         (korridore.length
           ? 'Wochenlast im persönlichen Korridor (Vorrang vor „Fitness halten“ und vor einem niedrigeren Saison-Ziel); „Fitness halten“ ist nur die Untergrenze. Entlastung nur, wenn der Korridor sie vorsieht oder die Morgenlage es verlangt. '
           : 'Wochenlast möglichst nah an Fitness halten bzw. Saison-Ziel, Entlastung wo der Körper es braucht. ') +
-        'Sport je Tag aus der erlaubten Liste.';
+        (vorgabeSportarten.length ? `Sportart je Tag ist vorgegeben (Spalte Sport) – nicht ändern; an Off-Tagen nur: ${vorgabeSportarten.join(', ')}.` : 'Sport je Tag aus der erlaubten Liste.');
       // Kira soll Tourform und lange Einheiten zusammen lesen
       const r = await runPlanLoop({
         days,
@@ -255,6 +260,8 @@ export function KiraWochenplanTile({
         check,
         context,
         sportsAllowed,
+        sportFest: vorgabeSportarten.length > 0,
+        korridor: korridore.length > 0,
         llm: localLlm,
         onProgress: setProgress,
         langTermine: (lk?.termine || []).map((t) => ({ date: t.date, art: t.art })),
@@ -296,7 +303,7 @@ export function KiraWochenplanTile({
       setBusy(false);
       setProgress('');
     }
-  }, [sim, days, simulate, check, sportsAllowed, engine, extraCtx, langK, lp, korridore, vorLast]);
+  }, [sim, days, simulate, check, sportsAllowed, vorgabeSportarten, engine, extraCtx, langK, lp, korridore, vorLast]);
 
   const apply = () => {
     if (!gueltig) return;

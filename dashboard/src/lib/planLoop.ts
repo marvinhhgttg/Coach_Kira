@@ -106,13 +106,22 @@ export async function runPlanLoop(args: {
   sportsAllowed?: string[];
   /** Lange Termine aus Marcs Vorgabe – werden mitgeprüft (Wochenplan). */
   langTermine?: LangTermin[];
+  /** 30.11.2026: Sportart je Tag ist vorgegeben (Simulation/timeline) – Kira ändert sie nicht; an Off-Tagen nur Sportarten aus dem Plan. */
+  sportFest?: boolean;
+  /** 30.11.2026: persönlicher Lastkorridor liegt im Kontext – dann nicht „konservativ“ planen, sondern im Korridor. */
+  korridor?: boolean;
 }): Promise<{ rounds: LoopRound[]; best: LoopRound }> {
   const { days, simulate, check, context, onProgress } = args;
   const llm = args.llm || localLlm;
   const wp = !!args.sportsAllowed?.length;
+  const istSport = (x: string | undefined) => !!x && !/^(off|rest|ruhe|-)?$/i.test(x.trim());
+  const vorgabeSport = days.map((d) => (istSport(d.sport) ? d.sport : null));
+  const planSportarten = Array.from(new Set(vorgabeSport.filter((x): x is string => !!x)));
+  const sportFest = wp && !!args.sportFest && planSportarten.length > 0;
+  const haeufigster = (() => { const c = new Map<string, number>(); vorgabeSport.forEach((x) => x && c.set(x, (c.get(x) || 0) + 1)); return [...c.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || 'Off'; })();
   const base = evaluate(days, days.map((d) => d.load), days.map((d) => d.zone), simulate, check);
   const system =
-    'Du bist Coach Kira, Sportwissenschaftlerin. Du planst Marcs nächste 14 Tage konservativ und regelkonform. Die summary sprichst du Marc per Du an und beschreibst die Idee des Plans. ' +
+    (args.korridor ? 'Du bist Coach Kira, Sportwissenschaftlerin. Du planst Marcs nächste 14 Tage regelkonform und nach seiner belegten Belastbarkeit (persönlicher Lastkorridor im Kontext) – nicht vorsichtiger als nötig. ' : 'Du bist Coach Kira, Sportwissenschaftlerin. Du planst Marcs nächste 14 Tage konservativ und regelkonform. ') + 'Die summary sprichst du Marc per Du an und beschreibst die Idee des Plans. ' +
     (wp
       ? 'Antworte ausschließlich als JSON: {"summary": "2-3 Sätze auf Deutsch", "days": [{"date": "YYYY-MM-DD", "load": Zahl 0-300, "zone": "Off|Z1|Z2|Z3|Z4|Z5", "sport": "' +
         args.sportsAllowed!.join('|') +
@@ -129,7 +138,8 @@ export async function runPlanLoop(args: {
     `- Anspruch einer Einheit: REST = 0 ESS/Off; EASY = unter 120 ESS und nur Z1/Z2; TRAIN = 120–199 ESS oder Z3; QUALITY = ab 200 ESS oder Z4/Z5.\n` +
     `- Steht bei einem Tag "erlaubt max. X", darf die Einheit dort höchstens Anspruch X haben (die Grenze ergibt sich aus Monotonie/ACWR des Vortags).\n` +
     `- Harte Einheiten (QUALITY) nicht direkt hintereinander.\n` +
-    `- Ziel: CTL halten oder leicht steigern, ohne Regelverstoß.`;
+    (sportFest ? `- SPORTART IST VORGEGEBEN: An Tagen mit Sport in der Spalte Sport genau diese Sportart verwenden (nur Last, Zone, Training ändern; Ruhetag = Off ist erlaubt). An Off-Tagen nur eine dieser Sportarten: ${planSportarten.join(', ')}.\n` : '') +
+    (args.korridor ? `- Ziel: Wochenlast im persönlichen Korridor aus dem Kontext, CTL steigt dabei – ohne Regelverstoß.` : `- Ziel: CTL halten oder leicht steigern, ohne Regelverstoß.`);
   const msgs: LlmMsg[] = [
     { role: 'system', content: system },
     {
@@ -158,8 +168,16 @@ export async function runPlanLoop(args: {
     const why = days.map((d) => String(byDate.get(d.date)?.why || ''));
     const sports = days.map((d, i) => {
       const x = byDate.get(d.date);
-      if (d.locked || i === 0 || !x?.sport) return d.sport;
-      return loads[i] <= 0 ? 'Off' : String(x.sport);
+      if (d.locked || i === 0) return d.sport;
+      if (loads[i] <= 0) return 'Off';
+      if (sportFest) {
+        // vorgegebene Sportart behalten; an Off-Tagen nur Sportarten aus dem Plan
+        if (vorgabeSport[i]) return vorgabeSport[i]!;
+        const k = String(x?.sport || '');
+        return planSportarten.includes(k) ? k : haeufigster;
+      }
+      if (!x?.sport) return d.sport;
+      return String(x.sport);
     });
     const training = days.map((d) => String(byDate.get(d.date)?.training || ''));
     const alt = days.map((d) => String(byDate.get(d.date)?.alt || ''));
