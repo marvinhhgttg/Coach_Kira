@@ -1114,6 +1114,8 @@ export function PlanCockpit({ token, toast, proxyAuthenticated }: Props) {
                   simulateWith={simulateLoop}
                   recGap={recGap}
                   onPlan={applyKiraPlan}
+                  esStart={esAnchor}
+                  loadHistory={loadHistory}
                   onApply={(l, z, sp) => {
                     userEditedRef.current = true;
                     setTeAe((old) => old.map((v, i) => (l[i] === loads[i] && z[i] === zones[i] && sp[i] === sports[i] ? v : estimateTe(l[i], sp[i] ?? '').ae)));

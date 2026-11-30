@@ -12,6 +12,7 @@ import { fetchExtras } from '../lib/extras';
 import { zielplanVorgabe } from '../lib/zielplan';
 import { fmtDateShort, fmtNum } from '../lib/format';
 import { WorkoutPanel } from './WorkoutPanel';
+import { PlanProjektion } from './PlanProjektion';
 import type { PlanDay } from '../lib/api';
 import { ladeLangKontext } from '../lib/briefingLocal';
 import { langeEinheitenBlock } from '../lib/kiraPrompts';
@@ -71,6 +72,8 @@ export function KiraWochenplanTile({
   recGap,
   onApply,
   onPlan,
+  esStart,
+  loadHistory,
 }: {
   sim: PlanRow[];
   loads: number[];
@@ -81,6 +84,9 @@ export function KiraWochenplanTile({
   recGap: number;
   onApply: (loads: number[], zones: string[], sports: string[]) => void;
   onPlan?: (p: Wochenplan | null) => void;
+  /** 30.11.2026: für die Projektion des Ausdauerwerts (letzter Garmin-Wert, Lasthistorie) */
+  esStart?: { date: string; value: number } | null;
+  loadHistory?: number[];
 }) {
   const [engine] = useEngine();
   const [busy, setBusy] = useState(false);
@@ -308,7 +314,7 @@ export function KiraWochenplanTile({
     const by = new Map(gueltig.tage.map((t) => [t.date, t]));
     const l = days.map((d, i) => (d.locked || i === 0 ? d.load : by.get(d.date)?.load ?? d.load));
     const z = days.map((d, i) => (d.locked || i === 0 ? d.zone : by.get(d.date)?.zone ?? d.zone));
-    return evaluate(days, l, z, simulate, check);
+    return { ...evaluate(days, l, z, simulate, check), loads: l };
   }, [gueltig, days, simulate, check]);
 
   const wochen = useMemo(() => {
@@ -413,6 +419,14 @@ export function KiraWochenplanTile({
               </span>
             ))}
           </div>
+          {pruef && pruef.rows.length === sim.length && (
+            <PlanProjektion
+              kira={pruef.rows.map((r, i) => ({ date: days[i].date, ctl: r.ctl, load: pruef.loads[i] }))}
+              aktuell={sim.map((r) => ({ date: r.date, ctl: r.ctl, load: Number(r.sim_load) || 0 }))}
+              esStart={esStart ?? null}
+              loadHistory={loadHistory || []}
+            />
+          )}
           {pruef && pruef.violations.length > 0 && (
             <ul className="mt-2 list-disc pl-5 text-2xs text-orange-500">
               {pruef.violations.slice(0, 5).map((v, i) => (
