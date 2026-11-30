@@ -78,14 +78,15 @@ export function fensterDerWoche(start: string, fenster: Zeitfenster[] | undefine
   return best && best.tage >= 3 ? best : null; // ab 3 Tagen bestimmt das Fenster die Woche
 }
 
-export function buildSeason(opts: { startWeekly: number; wochen: number; rampePct: number; ziele: Ziel[]; maxWeekly?: number; heute?: Date; fenster?: Zeitfenster[] }): Saisonwoche[] {
+/** 30.11.2026: aufbauFolge = bereits absolvierte Aufbauwochen (3:1-Takt läuft weiter), ersteRampe = schon die erste Woche steigert. */
+export function buildSeason(opts: { startWeekly: number; wochen: number; rampePct: number; ziele: Ziel[]; maxWeekly?: number; heute?: Date; fenster?: Zeitfenster[]; aufbauFolge?: number; ersteRampe?: boolean }): Saisonwoche[] {
   const heute = opts.heute || new Date();
   const mon0 = mondayOf(heute);
   if (heute.getDay() !== 1) mon0.setDate(mon0.getDate() + 7); // ab nächstem Montag
   const max = opts.maxWeekly || Math.round(opts.startWeekly * 1.6);
   const out: Saisonwoche[] = [];
   let level = opts.startWeekly;
-  let buildCount = 0;
+  let buildCount = Math.max(0, opts.aufbauFolge || 0);
   for (let w = 0; w < opts.wochen; w++) {
     const start = new Date(mon0);
     start.setDate(start.getDate() + 7 * w);
@@ -124,7 +125,7 @@ export function buildSeason(opts: { startWeekly: number; wochen: number; rampePc
     else if (fwN && fwN.f.art === 'aktiv' && buildCount >= 2) { phase = 'Entlastung'; ess = level * 0.65; buildCount = 0; fensterTitel = `vor ${fwN.f.titel}`; }
     // fester 3:1-Takt – außer eine passende Entlastung (Zeitfenster) kommt in den nächsten 2 Wochen; spätestens nach 4 Aufbauwochen (5, wenn die Entlastung direkt danach kommt)
     else if ((buildCount === 3 && !entlastungBald) || (buildCount >= 4 && !(fwN && fwN.f.art !== 'aktiv')) || buildCount >= 5) { phase = 'Entlastung'; ess = level * 0.65; buildCount = 0; }
-    else { level = Math.min(max, w === 0 ? level : level * (1 + opts.rampePct / 100)); phase = 'Aufbau'; ess = level; buildCount++; }
+    else { level = Math.min(max, w === 0 && !opts.ersteRampe ? level : level * (1 + opts.rampePct / 100)); phase = 'Aufbau'; ess = level; buildCount++; }
     out.push({
       start: s,
       kw: isoWeek(start),

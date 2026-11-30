@@ -5,6 +5,7 @@ import { localChat, parseJsonLoose } from '../lib/localLLM';
 import { fmtDateShort, fmtNum } from '../lib/format';
 import { buildSeason, mondayOf, type Saisonwoche, type Ziel, type Zeitfenster } from '../lib/planning';
 import { ladeFenster } from '../lib/zeitfenster';
+import { ladeLastProfil, type LastProfil } from '../lib/lastKorridor';
 
 interface SaisonDaten { wochen: Saisonwoche[]; parameter: { wochen: number; rampePct: number; startWeekly: number; maxWeekly: number } }
 const heute = () => new Date().toLocaleDateString('sv-SE');
@@ -24,7 +25,9 @@ export function SeasonTile() {
   const [startWeekly, setStartWeekly] = useState<number | null>(null);
   const [swLoading, setSwLoading] = useState(true);
   const [wochen, setWochen] = useState(16);
-  const [rampe, setRampe] = useState(5);
+  // 30.11.2026: Standard aus deiner Historie – 10 % je Aufbauwoche (bis +20 % verträgst du), Obergrenze = deine Spitzenwochen (p90)
+  const [rampe, setRampe] = useState(10);
+  const [profil, setProfil] = useState<LastProfil | null>(null);
   const [maxW, setMaxW] = useState<number | ''>('');
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -41,6 +44,7 @@ export function SeasonTile() {
   }, []);
 
   useEffect(() => {
+    ladeLastProfil().then(({ profil }) => setProfil(profil));
     ladeFenster().then(setFenster).catch(() => setFenster([]));
     fetchExtras<SaisonDaten>(['saison'], 1)
       .then((xs) => setItem(xs[0] || null))
@@ -57,7 +61,9 @@ export function SeasonTile() {
       .finally(() => setSwLoading(false));
   }, []);
 
-  const params = () => ({ startWeekly: startWeekly || 800, wochen, rampePct: rampe, maxWeekly: maxW ? Number(maxW) : Math.round((startWeekly || 800) * 1.6), ziele, fenster });
+  const sw = profil?.avg4 || startWeekly || 800;
+  const maxStandard = profil ? profil.p90 : Math.round(sw * 1.6);
+  const params = () => ({ startWeekly: sw, wochen, rampePct: rampe, maxWeekly: maxW ? Number(maxW) : maxStandard, ziele, fenster, aufbauFolge: profil?.aufbauFolge ?? 0, ersteRampe: !!profil });
 
   async function erstellen() {
     setErr(null);
@@ -105,7 +111,7 @@ export function SeasonTile() {
         <div>
           <div className="label">Coach Kira · Saisonrahmen</div>
           <p className="text-2xs text-ink-dim mt-1">
-            12–24 Wochen im Voraus: Aufbau im 3:1-Rhythmus (Entlastung bevorzugt in deinen Zeitfenstern, spätestens nach 4 Aufbauwochen), Tapering vor A-Zielen, Erholung danach, Sportmix nach Jahreszeit. Der KI-Report und der Wochen-Autopilot richten sich danach.
+            12–24 Wochen im Voraus: Aufbau im 3:1-Rhythmus mit deiner persönlichen Steigerung und Obergrenze aus der Historie (Entlastung bevorzugt in deinen Zeitfenstern, spätestens nach 4 Aufbauwochen), Tapering vor A-Zielen, Erholung danach, Sportmix nach Jahreszeit. Der KI-Report und der Wochen-Autopilot richten sich danach.
           </p>
         </div>
       </div>
@@ -114,13 +120,13 @@ export function SeasonTile() {
           <select className="input" value={wochen} onChange={(e) => setWochen(Number(e.target.value))}>{[12, 16, 20, 24].map((x) => <option key={x} value={x}>{x}</option>)}</select>
         </label>
         <label className="flex flex-col gap-1">Steigerung je Aufbauwoche
-          <select className="input" value={rampe} onChange={(e) => setRampe(Number(e.target.value))}>{[3, 4, 5, 6, 8].map((x) => <option key={x} value={x}>{x} %</option>)}</select>
+          <select className="input" value={rampe} onChange={(e) => setRampe(Number(e.target.value))}>{[5, 8, 10, 12, 15].map((x) => <option key={x} value={x}>{x} %</option>)}</select>
         </label>
         <label className="flex flex-col gap-1">Höchste Wochenlast
-          <input className="input w-28 tnum" type="number" placeholder={startWeekly ? String(Math.round(startWeekly * 1.6)) : ''} value={maxW} onChange={(e) => setMaxW(e.target.value ? Number(e.target.value) : '')} />
+          <input className="input w-28 tnum" type="number" placeholder={String(maxStandard)} value={maxW} onChange={(e) => setMaxW(e.target.value ? Number(e.target.value) : '')} />
         </label>
-        <div className="text-ink-muted pb-1">Start: Ø {startWeekly != null ? fmtNum(startWeekly) : swLoading ? 'lädt…' : '–'} ESS/Woche (letzte 4 Wochen) · {ziele.length} Ziel(e)</div>
-        <button className="btn btn-primary text-xs px-2 py-1" onClick={erstellen} disabled={!!busy || startWeekly == null}>{busy || (item ? 'Neu erstellen' : 'Saisonrahmen erstellen')}</button>
+        <div className="text-ink-muted pb-1">Start: Ø {startWeekly != null || profil ? fmtNum(sw) : swLoading ? 'lädt…' : '–'} ESS/Woche (letzte 4 Wochen) · {ziele.length} Ziel(e){profil ? ` · deine Historie: Median ${profil.median}, p90 ${profil.p90} ESS, ${profil.aufbauFolge} Aufbauwoche(n) zuletzt` : ''}</div>
+        <button className="btn btn-primary text-xs px-2 py-1" onClick={erstellen} disabled={!!busy || (startWeekly == null && !profil)}>{busy || (item ? 'Neu erstellen' : 'Saisonrahmen erstellen')}</button>
       </div>
       {err && <p className="mt-2 text-xs text-orange-300">{err}</p>}
       {item && !vorschau && <p className="mt-2 text-xs text-ink-muted">{item.text}</p>}
