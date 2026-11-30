@@ -250,7 +250,7 @@ export function KiraWochenplanTile({
   const checkAggr = useMemo(() => checkFuer(korridoreAggr), [checkFuer, korridoreAggr]);
   const checkAngezeigt = wahl === 'aggressiv' && plan?.alternative ? checkAggr : check;
 
-  const run = useCallback(async () => {
+  const run = useCallback(async (nur?: KorridorModus) => {
     setBusy(true);
     setErr(null);
     try {
@@ -311,14 +311,22 @@ export function KiraWochenplanTile({
           })),
         };
       };
-      const normal = await plane('normal');
-      let aggr: Wochenplan | null = null;
-      if (korridoreAggr.length) {
-        try { aggr = await plane('aggressiv'); } catch (e) { setErr('Aggressive Variante: ' + (e instanceof Error ? e.message : String(e))); }
+      let neu: Wochenplan;
+      if (nur === 'aggressiv' && plan && plan.tage.some((t) => t.date === days[1]?.date)) {
+        // nur die aggressive Variante zum bestehenden Plan ergänzen
+        const aggr = await plane('aggressiv');
+        neu = { ...plan, modus: 'normal', alternative: aggr, erstellt: new Date().toISOString() };
+        setWahl('aggressiv');
+      } else {
+        const normal = await plane('normal');
+        let aggr: Wochenplan | null = null;
+        if (korridoreAggr.length) {
+          try { aggr = await plane('aggressiv'); } catch (e) { setErr('Aggressive Variante: ' + (e instanceof Error ? e.message : String(e))); }
+        }
+        neu = { ...normal, alternative: aggr, erstellt: new Date().toISOString() };
+        setWahl('normal');
       }
-      const neu: Wochenplan = { ...normal, alternative: aggr, erstellt: new Date().toISOString() };
       setPlan(neu);
-      setWahl('normal');
       try {
         localStorage.setItem(KEY, JSON.stringify(neu));
       } catch {
@@ -331,7 +339,7 @@ export function KiraWochenplanTile({
       setBusy(false);
       setProgress('');
     }
-  }, [sim, days, simulate, check, checkAggr, sportsAllowed, vorgabeSportarten, engine, extraCtx, langK, lp, korridore, korridoreAggr, vorLast]);
+  }, [sim, days, simulate, check, checkAggr, sportsAllowed, vorgabeSportarten, engine, extraCtx, langK, lp, korridore, korridoreAggr, vorLast, plan]);
 
   const apply = () => {
     if (!gueltig) return;
@@ -422,7 +430,7 @@ export function KiraWochenplanTile({
               In Simulation übernehmen
             </button>
           )}
-          <button className="btn btn-primary text-xs px-2 py-1" onClick={run} disabled={busy || !sim.length}>
+          <button className="btn btn-primary text-xs px-2 py-1" onClick={() => run()} disabled={busy || !sim.length}>
             {busy ? 'Kira plant…' : `${gueltig ? 'Neu planen' : 'Plan erstellen'} · ${engLabel}`}
           </button>
         </div>
@@ -437,10 +445,19 @@ export function KiraWochenplanTile({
         </p>
       )}
 
-      {plan?.alternative && (
-        <div className="mt-3 inline-flex rounded-md border border-border p-0.5 text-xs" role="tablist" data-testid="plan-varianten">
+      {(plan || korridoreAggr.length > 0) && (
+        <div className="mt-3 inline-flex flex-wrap rounded-md border border-border p-0.5 text-xs" role="tablist" data-testid="plan-varianten">
           {(['normal', 'aggressiv'] as KorridorModus[]).map((m) => {
-            const v = m === 'aggressiv' ? plan.alternative! : plan;
+            const v = m === 'aggressiv' ? plan?.alternative ?? null : plan;
+            if (!v) {
+              return (
+                <button key={m} role="tab" aria-selected={false} disabled={busy || !sim.length}
+                  onClick={() => run(m === 'aggressiv' && plan ? 'aggressiv' : undefined)}
+                  className="rounded px-3 py-1 text-ink-muted hover:text-ink">
+                  {m === 'aggressiv' ? 'Aggressiv' : 'Normal'} · {busy ? 'Kira plant…' : 'jetzt planen'}
+                </button>
+              );
+            }
             const summe = v.tage.reduce((a, t) => a + (t.load || 0), 0);
             return (
               <button
