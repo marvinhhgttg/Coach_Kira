@@ -14,6 +14,9 @@ import { ladeTage, type ETag } from './recoveryPrice';
 
 export const RAMPE_MIN = 1.1;
 export const RAMPE_MAX = 1.2;
+/** 30.11.2026: aggressive Variante – +25–35 %. Historie: 7 solche Wochen, Bereitschaft danach Ø 53 statt 66, keine Krankheit binnen 14 Tagen. */
+export const RAMPE_AGGR: [number, number] = [1.25, 1.35];
+export type KorridorModus = 'normal' | 'aggressiv';
 export const ENTLASTUNG = [0.65, 0.75] as const;
 export const AUFBAU_FOLGE_MAX = 3;
 
@@ -110,8 +113,12 @@ export function lastProfil(tage: ETag[], heute = iso(new Date())): LastProfil | 
  * Korridore für die nächsten `n` Kalenderwochen ab der Woche von `heute`.
  * Für Folgewochen wird angenommen, dass die Vorwoche in der Mitte ihres Korridors lag.
  */
-export function wochenKorridore(p: LastProfil, n = 3, heute = iso(new Date()), istDieseWoche?: number[]): WochenKorridor[] {
+export function wochenKorridore(p: LastProfil, n = 3, heute = iso(new Date()), istDieseWoche?: number[], modus: KorridorModus = 'normal'): WochenKorridor[] {
   const out: WochenKorridor[] = [];
+  const aggr = modus === 'aggressiv';
+  const [rLo, rHi] = aggr ? RAMPE_AGGR : [RAMPE_MIN, RAMPE_MAX];
+  // Obergrenze: normal = deine Spitzenwochen (p90), aggressiv = Mitte zwischen p90 und deiner größten gesunden Woche
+  const deckel = aggr ? Math.round((p.p90 + p.max) / 2) : p.p90;
   // rollierende Wochenlasten (jüngste zuletzt) – Start: 4 × Ø der letzten 4 Wochen
   const hist = p.letzte4.length === 4 ? [...p.letzte4] : [p.avg4, p.avg4, p.avg4, p.avg4];
   let folge = p.aufbauFolge;
@@ -125,17 +132,19 @@ export function wochenKorridore(p: LastProfil, n = 3, heute = iso(new Date()), i
       max = avg4 * ENTLASTUNG[1];
       grund = `${folge} Aufbauwochen in Folge – Entlastung (deine Krankheitsphasen kamen nach drei Wochen um 1000 ESS ohne Pause)`;
       folge = 0;
-    } else if (avg4 * RAMPE_MIN >= p.p90) {
+    } else if (avg4 * rLo >= deckel) {
       art = 'Halten';
-      min = Math.min(avg4, p.p75);
-      max = p.p90;
-      grund = `Ø 4 Wochen ${Math.round(avg4)} ESS liegt schon an deinen Spitzenwochen (p90 ${p.p90})`;
+      min = Math.min(avg4, aggr ? p.p90 : p.p75);
+      max = deckel;
+      grund = `Ø 4 Wochen ${Math.round(avg4)} ESS liegt schon an deiner Obergrenze (${deckel})`;
       folge++;
     } else {
       art = 'Aufbau';
-      min = Math.min(avg4 * RAMPE_MIN, p.p75);
-      max = Math.min(avg4 * RAMPE_MAX, p.p90);
-      grund = `Ø 4 Wochen ${Math.round(avg4)} ESS × 1,10–1,20 (ab +25 % fiel deine Bereitschaft bisher deutlich)`;
+      min = Math.min(avg4 * rLo, aggr ? p.p90 : p.p75);
+      max = Math.min(avg4 * rHi, deckel);
+      grund = aggr
+        ? `Ø 4 Wochen ${Math.round(avg4)} ESS × 1,25–1,35 – aggressiv: Bereitschaft danach bisher Ø 53 statt 66`
+        : `Ø 4 Wochen ${Math.round(avg4)} ESS × 1,10–1,20 (ab +25 % fiel deine Bereitschaft bisher deutlich)`;
       if ((min + max) / 2 >= 0.95 * p.p75) folge++;
       else folge = 0;
     }
@@ -153,8 +162,9 @@ export function ladeLastProfil() {
   return cache;
 }
 
-export function korridorText(p: LastProfil, ks: WochenKorridor[]): string {
+export function korridorText(p: LastProfil, ks: WochenKorridor[], modus: KorridorModus = 'normal'): string {
   return (
+    (modus === 'aggressiv' ? 'AGGRESSIVE VARIANTE (Marc will mehr Reiz; in seiner Historie folgte auf +25–35 % eine Folgewoche mit Bereitschaft Ø 53 statt 66, aber keine Krankheit) – ' : '') +
     `PERSÖNLICHER LASTKORRIDOR (aus Marcs Historie, ${p.wochen} gesunde Wochen: Median ${p.median}, p75 ${p.p75}, p90 ${p.p90}, max ${p.max} ESS/Woche; ` +
     `bei 750–1050 ESS blieb seine Bereitschaft stabil, ab +25 % zum 4-Wochen-Schnitt fiel sie deutlich): ` +
     ks.map((k) => `Woche ab ${k.start}: ${k.art} ${k.min}–${k.max} ESS`).join('; ') +

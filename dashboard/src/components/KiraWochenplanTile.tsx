@@ -21,7 +21,7 @@ import { ladeP4 } from '../lib/paket4';
 import { fetchGarminTage } from '../lib/garmin';
 import { tourformFuerZiele, tourformText } from '../lib/tourformZiele';
 import { wochenplanSenden, wochenplanAbgleich, EVT_WOCHENPLAN } from '../lib/geraeteSync';
-import { ladeLastProfil, wochenKorridore, korridorText, type LastProfil, type WochenKorridor } from '../lib/lastKorridor';
+import { ladeLastProfil, wochenKorridore, korridorText, type LastProfil, type WochenKorridor, type KorridorModus } from '../lib/lastKorridor';
 
 const KEY = 'ck_kira_wochenplan_v1';
 
@@ -49,6 +49,9 @@ export type Wochenplan = {
   maxAcwr: number;
   finalCtl: number;
   tage: WochenplanTag[];
+  /** 30.11.2026: Variante (normal/aggressiv); die aggressive hängt als alternative am normalen Plan */
+  modus?: KorridorModus;
+  alternative?: Wochenplan | null;
 };
 
 export function loadWochenplan(): Wochenplan | null {
@@ -93,6 +96,7 @@ export function KiraWochenplanTile({
   const [progress, setProgress] = useState('');
   const [err, setErr] = useState<string | null>(null);
   const [plan, setPlan] = useState<Wochenplan | null>(() => loadWochenplan());
+  const [wahl, setWahl] = useState<KorridorModus>('normal');
   const [openDate, setOpenDate] = useState<string | null>(null);
   const [extraCtx, setExtraCtx] = useState('');
   const [langK, setLangK] = useState<LangKontext | null>(null);
@@ -120,7 +124,8 @@ export function KiraWochenplanTile({
 
   // Nur Pläne zeigen, die zum aktuellen 14-Tage-Fenster passen
   const fenster = sim.map((r) => r.date);
-  const gueltig = plan && plan.tage.some((t) => fenster.includes(t.date)) ? plan : null;
+  const angezeigt = wahl === 'aggressiv' && plan?.alternative ? plan.alternative : plan;
+  const gueltig = angezeigt && angezeigt.tage.some((t) => fenster.includes(t.date)) ? angezeigt : null;
   useEffect(() => {
     onPlan?.(gueltig);
   }, [gueltig?.erstellt]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -197,7 +202,14 @@ export function KiraWochenplanTile({
     const mo = monday(sim[0].date);
     const vorTage: number[] = [];
     for (let d = mo; d < sim[0].date; d = addDays(d, 1)) vorTage.push(lp.istWoche[d] ?? 0);
-    return wochenKorridore(lp.profil, 3, sim[0].date, vorTage);
+    return wochenKorridore(lp.profil, 3, sim[0].date, vorTage, 'normal');
+  }, [lp, sim]);
+  const korridoreAggr: WochenKorridor[] = useMemo(() => {
+    if (!lp?.profil || !sim.length) return [];
+    const mo = monday(sim[0].date);
+    const vorTage: number[] = [];
+    for (let d = mo; d < sim[0].date; d = addDays(d, 1)) vorTage.push(lp.istWoche[d] ?? 0);
+    return wochenKorridore(lp.profil, 3, sim[0].date, vorTage, 'aggressiv');
   }, [lp, sim]);
   /** Ist-Last der Wochentage vor dem Planfenster (Mo bis gestern) */
   const vorLast = useMemo(() => {
@@ -213,8 +225,8 @@ export function KiraWochenplanTile({
     [sports, vorgabeSportarten],
   );
   const simulate = useCallback((l: number[], z: string[]) => simulateWith(l, z) as unknown as LoopSimRow[], [simulateWith]);
-  const check = useCallback(
-    (rows: LoopSimRow[]) => {
+  const checkFuer = useCallback(
+    (korridore: WochenKorridor[]) => (rows: LoopSimRow[]) => {
       const out = planChecks(rows as unknown as PlanRow[], recGap).map((c) => ({ ...c, cap: c.cap === 'QUALITY' ? undefined : c.cap }));
       // 30.11.2026: Wochensumme gegen den persönlichen Korridor (nur volle Kalenderwochen im Fenster)
       const pr = rows as unknown as PlanRow[];
@@ -232,8 +244,11 @@ export function KiraWochenplanTile({
       }
       return out;
     },
-    [recGap, korridore, vorLast],
+    [recGap, vorLast],
   );
+  const check = useMemo(() => checkFuer(korridore), [checkFuer, korridore]);
+  const checkAggr = useMemo(() => checkFuer(korridoreAggr), [checkFuer, korridoreAggr]);
+  const checkAngezeigt = wahl === 'aggressiv' && plan?.alternative ? checkAggr : check;
 
   const run = useCallback(async () => {
     setBusy(true);
@@ -243,54 +258,67 @@ export function KiraWochenplanTile({
       const lk = (await ladeLangKontext().catch(() => null)) || langK; // Vorgabe evtl. gerade geändert
       if (lk) setLangK(lk);
       const langTxt = lk ? langeEinheitenBlock(lk, 'wochenplan').trim() + '\n' : '';
-      const context =
-        `STAND HEUTE (${s?.date || ''}): ATL ${fmtNum(s?.atl)}, CTL ${fmtNum(s?.ctl)}, ACWR ${fmtNum(s?.acwr, 2)}, Monotonie ${fmtNum(s?.monotony, 2)}.\n` +
-        (extraCtx ? extraCtx + '\n' : '') +
-        langTxt +
-        (lp?.profil && korridore.length ? korridorText(lp.profil, korridore) + (vorLast > 0 ? ` In der laufenden Woche sind schon ${Math.round(vorLast)} ESS absolviert (zählen zur Wochensumme).` : '') + '\n' : '') +
-        'AUFGABE: Plane die 14 Tage als Wochenplan – passend zu Saisonrahmen, Zielen, Tourform, langen Einheiten und Garmin-Lage. ' +
-        (korridore.length
-          ? 'Wochenlast im persönlichen Korridor (Vorrang vor „Fitness halten“ und vor einem niedrigeren Saison-Ziel); „Fitness halten“ ist nur die Untergrenze. Entlastung nur, wenn der Korridor sie vorsieht oder die Morgenlage es verlangt. '
-          : 'Wochenlast möglichst nah an Fitness halten bzw. Saison-Ziel, Entlastung wo der Körper es braucht. ') +
-        (vorgabeSportarten.length ? `Sportart je Tag ist vorgegeben (Spalte Sport) – nicht ändern; an Off-Tagen nur: ${vorgabeSportarten.join(', ')}.` : 'Sport je Tag aus der erlaubten Liste.');
-      // Kira soll Tourform und lange Einheiten zusammen lesen
-      const r = await runPlanLoop({
-        days,
-        simulate,
-        check,
-        context,
-        sportsAllowed,
-        sportFest: vorgabeSportarten.length > 0,
-        korridor: korridore.length > 0,
-        llm: localLlm,
-        onProgress: setProgress,
-        langTermine: (lk?.termine || []).map((t) => ({ date: t.date, art: t.art })),
-      });
-      const b = r.best;
-      const neu: Wochenplan = {
-        erstellt: new Date().toISOString(),
-        engine,
-        summary: b.summary,
-        violations: b.violations,
-        runden: r.rounds.length,
-        maxAcwr: b.maxAcwr,
-        finalCtl: b.finalCtl,
-        tage: days.map((d, i) => ({
-          date: d.date,
-          day: d.day,
-          load: b.loads[i],
-          zone: b.zones[i],
-          sport: b.sports?.[i] || d.sport,
-          training: b.training?.[i] || '',
-          alt: b.alt?.[i] || '',
-          why: b.why[i] || '',
-          locked: d.locked || i === 0,
-          vorher: d.load,
-          langH: b.langH?.[i] ?? null,
-          esEffekt: b.esEffekt?.[i] ?? null,
-        })),
+      // 30.11.2026: zwei Varianten – normal (+10–20 %) und aggressiv (+25–35 %), beide mit Kiras Prüfschleife
+      const plane = async (modus: KorridorModus): Promise<Wochenplan> => {
+        const ks = modus === 'aggressiv' ? korridoreAggr : korridore;
+        const context =
+          `STAND HEUTE (${s?.date || ''}): ATL ${fmtNum(s?.atl)}, CTL ${fmtNum(s?.ctl)}, ACWR ${fmtNum(s?.acwr, 2)}, Monotonie ${fmtNum(s?.monotony, 2)}.\n` +
+          (extraCtx ? extraCtx + '\n' : '') +
+          langTxt +
+          (lp?.profil && ks.length ? korridorText(lp.profil, ks, modus) + (vorLast > 0 ? ` In der laufenden Woche sind schon ${Math.round(vorLast)} ESS absolviert (zählen zur Wochensumme).` : '') + '\n' : '') +
+          'AUFGABE: Plane die 14 Tage als Wochenplan – passend zu Saisonrahmen, Zielen, Tourform, langen Einheiten und Garmin-Lage. ' +
+          (ks.length
+            ? 'Wochenlast im persönlichen Korridor (Vorrang vor „Fitness halten“ und vor einem niedrigeren Saison-Ziel); „Fitness halten“ ist nur die Untergrenze. Entlastung nur, wenn der Korridor sie vorsieht oder die Morgenlage es verlangt. '
+            : 'Wochenlast möglichst nah an Fitness halten bzw. Saison-Ziel, Entlastung wo der Körper es braucht. ') +
+          (modus === 'aggressiv' ? 'Aggressiv heißt: mehr Volumen und ein zusätzlicher fordernder Reiz pro Woche, ACWR-, Monotonie- und Ruhetagsregeln gelten trotzdem. ' : '') +
+          (vorgabeSportarten.length ? `Sportart je Tag ist vorgegeben (Spalte Sport) – nicht ändern; an Off-Tagen nur: ${vorgabeSportarten.join(', ')}.` : 'Sport je Tag aus der erlaubten Liste.');
+        const label = modus === 'aggressiv' ? 'Aggressiv' : 'Normal';
+        const r = await runPlanLoop({
+          days,
+          simulate,
+          check: modus === 'aggressiv' ? checkAggr : check,
+          context,
+          sportsAllowed,
+          sportFest: vorgabeSportarten.length > 0,
+          korridor: ks.length > 0,
+          llm: localLlm,
+          onProgress: (m) => setProgress(`${label} · ${m}`),
+          langTermine: (lk?.termine || []).map((t) => ({ date: t.date, art: t.art })),
+        });
+        const b = r.best;
+        return {
+          erstellt: new Date().toISOString(),
+          engine,
+          modus,
+          summary: b.summary,
+          violations: b.violations,
+          runden: r.rounds.length,
+          maxAcwr: b.maxAcwr,
+          finalCtl: b.finalCtl,
+          tage: days.map((d, i) => ({
+            date: d.date,
+            day: d.day,
+            load: b.loads[i],
+            zone: b.zones[i],
+            sport: b.sports?.[i] || d.sport,
+            training: b.training?.[i] || '',
+            alt: b.alt?.[i] || '',
+            why: b.why[i] || '',
+            locked: d.locked || i === 0,
+            vorher: d.load,
+            langH: b.langH?.[i] ?? null,
+            esEffekt: b.esEffekt?.[i] ?? null,
+          })),
+        };
       };
+      const normal = await plane('normal');
+      let aggr: Wochenplan | null = null;
+      if (korridoreAggr.length) {
+        try { aggr = await plane('aggressiv'); } catch (e) { setErr('Aggressive Variante: ' + (e instanceof Error ? e.message : String(e))); }
+      }
+      const neu: Wochenplan = { ...normal, alternative: aggr, erstellt: new Date().toISOString() };
       setPlan(neu);
+      setWahl('normal');
       try {
         localStorage.setItem(KEY, JSON.stringify(neu));
       } catch {
@@ -303,7 +331,7 @@ export function KiraWochenplanTile({
       setBusy(false);
       setProgress('');
     }
-  }, [sim, days, simulate, check, sportsAllowed, vorgabeSportarten, engine, extraCtx, langK, lp, korridore, vorLast]);
+  }, [sim, days, simulate, check, checkAggr, sportsAllowed, vorgabeSportarten, engine, extraCtx, langK, lp, korridore, korridoreAggr, vorLast]);
 
   const apply = () => {
     if (!gueltig) return;
@@ -321,8 +349,8 @@ export function KiraWochenplanTile({
     const by = new Map(gueltig.tage.map((t) => [t.date, t]));
     const l = days.map((d, i) => (d.locked || i === 0 ? d.load : by.get(d.date)?.load ?? d.load));
     const z = days.map((d, i) => (d.locked || i === 0 ? d.zone : by.get(d.date)?.zone ?? d.zone));
-    return { ...evaluate(days, l, z, simulate, check), loads: l };
-  }, [gueltig, days, simulate, check]);
+    return { ...evaluate(days, l, z, simulate, checkAngezeigt), loads: l };
+  }, [gueltig, days, simulate, checkAngezeigt]);
 
   const wochen = useMemo(() => {
     if (!gueltig) return [] as { von: string; summe: number }[];
@@ -382,7 +410,9 @@ export function KiraWochenplanTile({
           </p>
           {korridore.length > 0 && lp?.profil && (
             <p className="text-2xs text-ink-muted mt-1 tnum" data-testid="lastkorridor" title={korridore.map((k) => `${fmtDateShort(k.start)}: ${k.grund}`).join('\n')}>
-              Dein Korridor: {korridore.slice(0, 2).map((k) => `ab ${fmtDateShort(k.start)} ${k.min}–${k.max} ESS (${k.art})`).join(' · ')} · aus {lp.profil.wochen} gesunden Wochen (Median {lp.profil.median}, p90 {lp.profil.p90})
+              Dein Korridor normal: {korridore.slice(0, 2).map((k) => `ab ${fmtDateShort(k.start)} ${k.min}–${k.max}`).join(' · ')} ESS
+              {korridoreAggr.length > 0 && <> · aggressiv: {korridoreAggr.slice(0, 2).map((k) => `ab ${fmtDateShort(k.start)} ${k.min}–${k.max}`).join(' · ')} ESS</>}
+              {' '}· aus {lp.profil.wochen} gesunden Wochen (Median {lp.profil.median}, p90 {lp.profil.p90})
             </p>
           )}
         </div>
@@ -403,10 +433,34 @@ export function KiraWochenplanTile({
       {!gueltig && !busy && !err && (
         <p className="mt-3 text-sm text-ink-muted">
           Kira plant die nächsten 14 Tage direkt – mit Fitness, Garmin-Lage, Saisonrahmen, Zielen, langen Einheiten (Vorgabe im Endurance-Score-Hebel) und gesperrten Tagen. Die Simulation prüft jeden Vorschlag
-          und schickt Regelverstöße bis zu dreimal zurück. Lokal dauert das etwa 1–3 Minuten.
+          und schickt Regelverstöße bis zu dreimal zurück. Kira plant zwei Varianten (normal und aggressiv); lokal dauert das etwa 2–6 Minuten.
         </p>
       )}
 
+      {plan?.alternative && (
+        <div className="mt-3 inline-flex rounded-md border border-border p-0.5 text-xs" role="tablist" data-testid="plan-varianten">
+          {(['normal', 'aggressiv'] as KorridorModus[]).map((m) => {
+            const v = m === 'aggressiv' ? plan.alternative! : plan;
+            const summe = v.tage.reduce((a, t) => a + (t.load || 0), 0);
+            return (
+              <button
+                key={m}
+                role="tab"
+                aria-selected={wahl === m}
+                onClick={() => setWahl(m)}
+                className={`rounded px-3 py-1 tnum ${wahl === m ? (m === 'aggressiv' ? 'bg-orange-500/20 text-orange-200' : 'bg-accent/20 text-ink') : 'text-ink-muted'}`}
+              >
+                {m === 'aggressiv' ? 'Aggressiv' : 'Normal'} · {fmtNum(summe)} ESS / 14 T · CTL {fmtNum(v.finalCtl)}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {gueltig?.modus === 'aggressiv' && (
+        <p className="mt-2 text-2xs text-orange-300">
+          Aggressiv: +25–35 % zum 4-Wochen-Schnitt. In deiner Historie lag die Bereitschaft nach solchen Wochen im Schnitt bei 53 statt 66, krank wurdest du danach nicht. Nach drei schweren Wochen bleibt die Entlastung Pflicht.
+        </p>
+      )}
       {gueltig && (
         <>
           {gueltig.summary && <p className="mt-3 text-sm leading-relaxed">{gueltig.summary}</p>}
@@ -422,7 +476,7 @@ export function KiraWochenplanTile({
             {wochen.map((w) => (
               <span key={w.von} className="chip border border-border text-ink-muted">
                 Woche ab {fmtDateShort(w.von)}: {fmtNum(w.summe + (w.von === monday(sim[0]?.date || '') ? vorLast : 0))} ESS
-                {(() => { const k = korridore.find((x) => x.start === w.von); return k ? ` · Korridor ${k.min}–${k.max}` : ''; })()}
+                {(() => { const k = (gueltig?.modus === 'aggressiv' ? korridoreAggr : korridore).find((x) => x.start === w.von); return k ? ` · Korridor ${k.min}–${k.max}` : ''; })()}
               </span>
             ))}
           </div>
