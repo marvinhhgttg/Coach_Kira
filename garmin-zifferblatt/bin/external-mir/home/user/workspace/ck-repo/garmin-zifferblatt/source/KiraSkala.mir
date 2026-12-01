@@ -1,0 +1,1976 @@
+[ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Graphics,1,14,22]; ]
+import Toybox.Graphics;
+[ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Lang,2,14,18]; ]
+import Toybox.Lang;
+[ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [Math,3,14,18]; ]
+import Toybox.Math;
+[ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 7; @symbol_moduledef = [KiraSkala,7,7,16]; ]
+module KiraSkala {
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 7; ]
+    <init> {
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 8; @position = 10; @symbol_constdef = [ROT,8,10,13]; ]
+    const ROT = 0xD9433A;
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 9; @position = 10; @symbol_constdef = [ORANGE,9,10,16]; ]
+    const ORANGE = 0xE5822F;
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 10; @position = 10; @symbol_constdef = [GRUEN,10,10,15]; ]
+    const GRUEN = 0x5DB75B;
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 11; @position = 10; @symbol_constdef = [BLAU,11,10,14]; ]
+    const BLAU = 0x3A78CF;
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 12; @position = 10; @symbol_constdef = [LILA,12,10,14]; ]
+    const LILA = 0x6E45E9;
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 13; @position = 10; @symbol_constdef = [GRAU,13,10,14]; ]
+    const GRAU = 0x3A3A3A;
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 16; @position = 8; @symbol_vardef = [stil,16,8,12]; @symbol_type<0> = [Number,16,16,22]; ]
+    var stil as Number = 0;
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 18; @symbol_functiondef = [dim,18,13,16]; @symbol_param<0> = [f,18,17,18]; @symbol_param<0>_type<0> = [Number,18,22,28]; @symbol_param<1> = [p,18,30,31]; @symbol_param<1>_type<0> = [Number,18,35,41]; @symbol_return<0> = [Number,18,46,52]; ]
+    function dim(f as Number, p as Number) as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_18_53_20_4_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 19 8 ]
+        %tmp.1 = lgetv %f;
+        symbol [ f %tmp.1 19 19 20 ];
+        %tmp.2 = 16;
+        %tmp.3 = shr %tmp.1 %tmp.2;
+        %tmp.4 = 0xFF;
+        %tmp.5 = bitand %tmp.3 %tmp.4;
+        %tmp.6 = lgetv %p;
+        symbol [ p %tmp.6 19 38 39 ];
+        %tmp.7 = mul %tmp.5 %tmp.6;
+        %tmp.8 = 100;
+        %tmp.9 = div %tmp.7 %tmp.8;
+        %tmp.10 = 16;
+        %tmp.11 = shl %tmp.9 %tmp.10;
+        %tmp.12 = lgetv %f;
+        symbol [ f %tmp.12 19 60 61 ];
+        %tmp.13 = 8;
+        %tmp.14 = shr %tmp.12 %tmp.13;
+        %tmp.15 = 0xFF;
+        %tmp.16 = bitand %tmp.14 %tmp.15;
+        %tmp.17 = lgetv %p;
+        symbol [ p %tmp.17 19 78 79 ];
+        %tmp.18 = mul %tmp.16 %tmp.17;
+        %tmp.19 = 100;
+        %tmp.20 = div %tmp.18 %tmp.19;
+        %tmp.21 = 8;
+        %tmp.22 = shl %tmp.20 %tmp.21;
+        %tmp.23 = bitor %tmp.11 %tmp.22;
+        %tmp.24 = lgetv %f;
+        symbol [ f %tmp.24 19 97 98 ];
+        %tmp.25 = 0xFF;
+        %tmp.26 = bitand %tmp.24 %tmp.25;
+        %tmp.27 = lgetv %p;
+        symbol [ p %tmp.27 19 109 110 ];
+        %tmp.28 = mul %tmp.26 %tmp.27;
+        %tmp.29 = 100;
+        %tmp.30 = div %tmp.28 %tmp.29;
+        %tmp.31 = bitor %tmp.23 %tmp.30;
+        ret %tmp.31;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_18_53_20_4_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 22; @symbol_functiondef = [wahl,22,13,17]; @symbol_param<0> = [xs,22,18,20]; @symbol_param<0>_type<0> = [Array,22,24,29]; @symbol_param<0>_type<1> = [Number,22,30,36]; @symbol_return<0> = [Number,22,42,48]; ]
+    function wahl(xs as Array<Number>) as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_49_22_95_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 22 51 ]
+        %tmp.1 = lgetv %xs;
+        symbol [ xs %tmp.1 22 58 60 ];
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_61_22_88_begin:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_61_22_80_begin:
+        symbol [ stil %tmp.3 22 61 65 ];
+        %tmp.3 = getv ? :stil;
+        %tmp.4 = 0;
+        %tmp.5 = lt %tmp.3 %tmp.4;
+        bt %tmp.5 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_61_22_88_true;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_73_22_80_false:
+        symbol [ stil %tmp.7 22 73 77 ];
+        %tmp.7 = getv ? :stil;
+        %tmp.8 = 3;
+        %tmp.9 = gt %tmp.7 %tmp.8;
+        push %tmp.9;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_73_22_80_end:
+        %tmp.10 = phi [%tmp.5 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_61_22_80_begin] [%tmp.9 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_73_22_80_false] [%tmp.10 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_73_22_80_end];
+        bf %tmp.10 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_61_22_88_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_61_22_88_true:
+        %tmp.11 = 0;
+        push %tmp.11;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_61_22_88_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_61_22_88_else_false:
+        symbol [ stil %tmp.13 22 88 92 ];
+        %tmp.13 = getv ? :stil;
+        push %tmp.13;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_61_22_88_end:
+        %tmp.14 = phi [%tmp.10 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_61_22_88_begin] [%tmp.11 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_61_22_88_true] [%tmp.13 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_61_22_88_else_false] [%tmp.14 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_61_22_88_end];
+        %tmp.15 = agetv %tmp.1 %tmp.14;
+        ret %tmp.15;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_22_49_22_95_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 27; @symbol_functiondef = [lab,27,13,16]; @symbol_return<0> = [Number,27,22,28]; ]
+    function lab() as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_27_29_27_86_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 27 31 ]
+        %tmp.1 = self;
+        symbol [ wahl %tmp.2 27 38 42 ];
+        %tmp.2 = getv function %tmp.1 :wahl;
+        %tmp.3 = newa 4;
+        %tmp.4 = 0xFF9A1F;
+        %tmp.5 = dup %tmp.3;
+        %tmp.6 = aputv %tmp.5 0 %tmp.4;
+        %tmp.7 = 0x9A9A9A;
+        %tmp.8 = dup %tmp.6;
+        %tmp.9 = aputv %tmp.8 1 %tmp.7;
+        %tmp.10 = 0x8A8A8A;
+        %tmp.11 = dup %tmp.9;
+        %tmp.12 = aputv %tmp.11 2 %tmp.10;
+        %tmp.13 = 0x8C8C8C;
+        %tmp.14 = dup %tmp.12;
+        %tmp.15 = aputv %tmp.14 3 %tmp.13;
+        %tmp.16 = invoke %tmp.1 %tmp.2(%tmp.15);
+        ret %tmp.16;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_27_29_27_86_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 28; @symbol_functiondef = [akku,28,13,17]; @symbol_return<0> = [Number,28,23,29]; ]
+    function akku() as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_28_30_28_87_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 28 32 ]
+        %tmp.1 = self;
+        symbol [ wahl %tmp.2 28 39 43 ];
+        %tmp.2 = getv function %tmp.1 :wahl;
+        %tmp.3 = newa 4;
+        %tmp.4 = 0xFF9A1F;
+        %tmp.5 = dup %tmp.3;
+        %tmp.6 = aputv %tmp.5 0 %tmp.4;
+        %tmp.7 = 0x7A7A7A;
+        %tmp.8 = dup %tmp.6;
+        %tmp.9 = aputv %tmp.8 1 %tmp.7;
+        %tmp.10 = 0x6E6E6E;
+        %tmp.11 = dup %tmp.9;
+        %tmp.12 = aputv %tmp.11 2 %tmp.10;
+        %tmp.13 = 0x6E6E6E;
+        %tmp.14 = dup %tmp.12;
+        %tmp.15 = aputv %tmp.14 3 %tmp.13;
+        %tmp.16 = invoke %tmp.1 %tmp.2(%tmp.15);
+        ret %tmp.16;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_28_30_28_87_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 29; @symbol_functiondef = [minuten,29,13,20]; @symbol_return<0> = [Number,29,26,32]; ]
+    function minuten() as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_29_33_29_90_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 29 35 ]
+        %tmp.1 = self;
+        symbol [ wahl %tmp.2 29 42 46 ];
+        %tmp.2 = getv function %tmp.1 :wahl;
+        %tmp.3 = newa 4;
+        %tmp.4 = 0xFF9A1F;
+        %tmp.5 = dup %tmp.3;
+        %tmp.6 = aputv %tmp.5 0 %tmp.4;
+        %tmp.7 = 0xFF9A1F;
+        %tmp.8 = dup %tmp.6;
+        %tmp.9 = aputv %tmp.8 1 %tmp.7;
+        %tmp.10 = 0xE8E8E8;
+        %tmp.11 = dup %tmp.9;
+        %tmp.12 = aputv %tmp.11 2 %tmp.10;
+        %tmp.13 = 0xE8E8E8;
+        %tmp.14 = dup %tmp.12;
+        %tmp.15 = aputv %tmp.14 3 %tmp.13;
+        %tmp.16 = invoke %tmp.1 %tmp.2(%tmp.15);
+        ret %tmp.16;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_29_33_29_90_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 30; @symbol_functiondef = [sek,30,13,16]; @symbol_return<0> = [Number,30,22,28]; ]
+    function sek() as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_30_29_30_86_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 30 31 ]
+        %tmp.1 = self;
+        symbol [ wahl %tmp.2 30 38 42 ];
+        %tmp.2 = getv function %tmp.1 :wahl;
+        %tmp.3 = newa 4;
+        %tmp.4 = 0xFF9A1F;
+        %tmp.5 = dup %tmp.3;
+        %tmp.6 = aputv %tmp.5 0 %tmp.4;
+        %tmp.7 = 0x9A9A9A;
+        %tmp.8 = dup %tmp.6;
+        %tmp.9 = aputv %tmp.8 1 %tmp.7;
+        %tmp.10 = 0x9A9A9A;
+        %tmp.11 = dup %tmp.9;
+        %tmp.12 = aputv %tmp.11 2 %tmp.10;
+        %tmp.13 = 0x8C8C8C;
+        %tmp.14 = dup %tmp.12;
+        %tmp.15 = aputv %tmp.14 3 %tmp.13;
+        %tmp.16 = invoke %tmp.1 %tmp.2(%tmp.15);
+        ret %tmp.16;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_30_29_30_86_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 31; @symbol_functiondef = [mitte,31,13,18]; @symbol_return<0> = [Number,31,24,30]; ]
+    function mitte() as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_31_31_31_88_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 31 33 ]
+        %tmp.1 = self;
+        symbol [ wahl %tmp.2 31 40 44 ];
+        %tmp.2 = getv function %tmp.1 :wahl;
+        %tmp.3 = newa 4;
+        %tmp.4 = 0xFF9A1F;
+        %tmp.5 = dup %tmp.3;
+        %tmp.6 = aputv %tmp.5 0 %tmp.4;
+        %tmp.7 = 0xFF9A1F;
+        %tmp.8 = dup %tmp.6;
+        %tmp.9 = aputv %tmp.8 1 %tmp.7;
+        %tmp.10 = 0xB0B0B0;
+        %tmp.11 = dup %tmp.9;
+        %tmp.12 = aputv %tmp.11 2 %tmp.10;
+        %tmp.13 = 0xB0B0B0;
+        %tmp.14 = dup %tmp.12;
+        %tmp.15 = aputv %tmp.14 3 %tmp.13;
+        %tmp.16 = invoke %tmp.1 %tmp.2(%tmp.15);
+        ret %tmp.16;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_31_31_31_88_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 32; @symbol_functiondef = [votText,32,13,20]; @symbol_param<0> = [f,32,21,22]; @symbol_param<0>_type<0> = [Number,32,26,32]; @symbol_return<0> = [Number,32,37,43]; ]
+    function votText(f as Number) as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_44_32_106_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 32 46 ]
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_53_32_103_begin:
+        symbol [ stil %tmp.2 32 53 57 ];
+        %tmp.2 = getv ? :stil;
+        %tmp.3 = 3;
+        %tmp.4 = eq %tmp.2 %tmp.3;
+        bf %tmp.4 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_53_32_103_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_53_32_103_true:
+        %tmp.5 = 0xB0B0B0;
+        push %tmp.5;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_53_32_103_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_53_32_103_else_false:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_77_32_102_begin:
+        symbol [ stil %tmp.7 32 77 81 ];
+        %tmp.7 = getv ? :stil;
+        %tmp.8 = 1;
+        %tmp.9 = eq %tmp.7 %tmp.8;
+        bf %tmp.9 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_77_32_102_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_77_32_102_true:
+        %tmp.10 = self;
+        symbol [ dim %tmp.11 32 89 92 ];
+        %tmp.11 = getv function %tmp.10 :dim;
+        %tmp.12 = lgetv %f;
+        symbol [ f %tmp.12 32 93 94 ];
+        %tmp.13 = 85;
+        %tmp.14 = invoke %tmp.10 %tmp.11(%tmp.12, %tmp.13);
+        push %tmp.14;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_77_32_102_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_77_32_102_else_false:
+        %tmp.15 = lgetv %f;
+        symbol [ f %tmp.15 32 102 103 ];
+        push %tmp.15;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_77_32_102_end:
+        %tmp.16 = phi [%tmp.9 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_77_32_102_begin] [%tmp.14 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_77_32_102_true] [%tmp.15 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_77_32_102_else_false] [%tmp.16 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_77_32_102_end];
+        push %tmp.16;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_53_32_103_end:
+        %tmp.17 = phi [%tmp.4 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_53_32_103_begin] [%tmp.5 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_53_32_103_true] [%tmp.16 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_53_32_103_else_false] [%tmp.17 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_53_32_103_end];
+        ret %tmp.17;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_32_44_32_106_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 34; @symbol_functiondef = [seg,34,13,16]; @symbol_param<0> = [f,34,17,18]; @symbol_param<0>_type<0> = [Number,34,22,28]; @symbol_return<0> = [Number,34,33,39]; ]
+    function seg(f as Number) as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_40_34_127_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 34 42 ]
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_49_34_124_begin:
+        symbol [ stil %tmp.2 34 49 53 ];
+        %tmp.2 = getv ? :stil;
+        %tmp.3 = 1;
+        %tmp.4 = eq %tmp.2 %tmp.3;
+        bf %tmp.4 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_49_34_124_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_49_34_124_true:
+        %tmp.5 = self;
+        symbol [ dim %tmp.6 34 61 64 ];
+        %tmp.6 = getv function %tmp.5 :dim;
+        %tmp.7 = lgetv %f;
+        symbol [ f %tmp.7 34 65 66 ];
+        %tmp.8 = 55;
+        %tmp.9 = invoke %tmp.5 %tmp.6(%tmp.7, %tmp.8);
+        push %tmp.9;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_49_34_124_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_49_34_124_else_false:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_75_34_123_begin:
+        symbol [ stil %tmp.11 34 75 79 ];
+        %tmp.11 = getv ? :stil;
+        %tmp.12 = 2;
+        %tmp.13 = eq %tmp.11 %tmp.12;
+        bf %tmp.13 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_75_34_123_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_75_34_123_true:
+        %tmp.14 = 0x464646;
+        push %tmp.14;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_75_34_123_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_75_34_123_else_false:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_99_34_122_begin:
+        symbol [ stil %tmp.16 34 99 103 ];
+        %tmp.16 = getv ? :stil;
+        %tmp.17 = 3;
+        %tmp.18 = eq %tmp.16 %tmp.17;
+        bf %tmp.18 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_99_34_122_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_99_34_122_true:
+        %tmp.19 = 0x3C3C3C;
+        push %tmp.19;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_99_34_122_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_99_34_122_else_false:
+        %tmp.20 = lgetv %f;
+        symbol [ f %tmp.20 34 122 123 ];
+        push %tmp.20;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_99_34_122_end:
+        %tmp.21 = phi [%tmp.18 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_99_34_122_begin] [%tmp.19 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_99_34_122_true] [%tmp.20 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_99_34_122_else_false] [%tmp.21 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_99_34_122_end];
+        push %tmp.21;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_75_34_123_end:
+        %tmp.22 = phi [%tmp.13 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_75_34_123_begin] [%tmp.14 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_75_34_123_true] [%tmp.21 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_75_34_123_else_false] [%tmp.22 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_75_34_123_end];
+        push %tmp.22;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_49_34_124_end:
+        %tmp.23 = phi [%tmp.4 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_49_34_124_begin] [%tmp.9 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_49_34_124_true] [%tmp.22 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_49_34_124_else_false] [%tmp.23 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_49_34_124_end];
+        ret %tmp.23;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_34_40_34_127_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 36; @symbol_functiondef = [punkt,36,13,18]; @symbol_param<0> = [f,36,19,20]; @symbol_param<0>_type<0> = [Number,36,24,30]; @symbol_return<0> = [Number,36,35,41]; ]
+    function punkt(f as Number) as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_42_36_104_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 36 44 ]
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_101_begin:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_81_begin:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_69_begin:
+        symbol [ stil %tmp.2 36 51 55 ];
+        %tmp.2 = getv ? :stil;
+        %tmp.3 = 3;
+        %tmp.4 = eq %tmp.2 %tmp.3;
+        bf %tmp.4 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_101_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_64_36_69_true:
+        %tmp.5 = lgetv %f;
+        symbol [ f %tmp.5 36 64 65 ];
+        symbol [ ROT %tmp.7 36 69 72 ];
+        %tmp.7 = getv ? :ROT;
+        %tmp.8 = ne %tmp.5 %tmp.7;
+        push %tmp.8;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_64_36_69_end:
+        %tmp.9 = phi [%tmp.4 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_69_begin] [%tmp.8 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_64_36_69_true] [%tmp.9 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_64_36_69_end];
+        bf %tmp.9 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_101_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_76_36_81_true:
+        %tmp.10 = lgetv %f;
+        symbol [ f %tmp.10 36 76 77 ];
+        symbol [ ORANGE %tmp.12 36 81 87 ];
+        %tmp.12 = getv ? :ORANGE;
+        %tmp.13 = ne %tmp.10 %tmp.12;
+        push %tmp.13;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_76_36_81_end:
+        %tmp.14 = phi [%tmp.9 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_81_begin] [%tmp.13 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_76_36_81_true] [%tmp.14 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_76_36_81_end];
+        bf %tmp.14 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_101_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_101_true:
+        %tmp.15 = 0xE6E6E6;
+        push %tmp.15;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_101_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_101_else_false:
+        %tmp.16 = lgetv %f;
+        symbol [ f %tmp.16 36 101 102 ];
+        push %tmp.16;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_101_end:
+        %tmp.17 = phi [%tmp.14 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_101_begin] [%tmp.15 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_101_true] [%tmp.16 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_101_else_false] [%tmp.17 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_51_36_101_end];
+        ret %tmp.17;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_36_42_36_104_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 38; @symbol_functiondef = [votFill,38,13,20]; @symbol_param<0> = [f,38,21,22]; @symbol_param<0>_type<0> = [Number,38,26,32]; @symbol_return<0> = [Number,38,37,43]; ]
+    function votFill(f as Number) as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_44_38_106_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 38 46 ]
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_53_38_103_begin:
+        symbol [ stil %tmp.2 38 53 57 ];
+        %tmp.2 = getv ? :stil;
+        %tmp.3 = 1;
+        %tmp.4 = eq %tmp.2 %tmp.3;
+        bf %tmp.4 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_53_38_103_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_53_38_103_true:
+        %tmp.5 = self;
+        symbol [ dim %tmp.6 38 65 68 ];
+        %tmp.6 = getv function %tmp.5 :dim;
+        %tmp.7 = lgetv %f;
+        symbol [ f %tmp.7 38 69 70 ];
+        %tmp.8 = 70;
+        %tmp.9 = invoke %tmp.5 %tmp.6(%tmp.7, %tmp.8);
+        push %tmp.9;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_53_38_103_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_53_38_103_else_false:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_79_38_102_begin:
+        symbol [ stil %tmp.11 38 79 83 ];
+        %tmp.11 = getv ? :stil;
+        %tmp.12 = 3;
+        %tmp.13 = eq %tmp.11 %tmp.12;
+        bf %tmp.13 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_79_38_102_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_79_38_102_true:
+        %tmp.14 = 0x9A9A9A;
+        push %tmp.14;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_79_38_102_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_79_38_102_else_false:
+        %tmp.15 = lgetv %f;
+        symbol [ f %tmp.15 38 102 103 ];
+        push %tmp.15;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_79_38_102_end:
+        %tmp.16 = phi [%tmp.13 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_79_38_102_begin] [%tmp.14 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_79_38_102_true] [%tmp.15 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_79_38_102_else_false] [%tmp.16 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_79_38_102_end];
+        push %tmp.16;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_53_38_103_end:
+        %tmp.17 = phi [%tmp.4 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_53_38_103_begin] [%tmp.9 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_53_38_103_true] [%tmp.16 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_53_38_103_else_false] [%tmp.17 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_53_38_103_end];
+        ret %tmp.17;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_38_44_38_106_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 39; @symbol_functiondef = [votSpur,39,13,20]; @symbol_param<0> = [f,39,21,22]; @symbol_param<0>_type<0> = [Number,39,26,32]; @symbol_return<0> = [Number,39,37,43]; ]
+    function votSpur(f as Number) as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_44_39_115_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 39 46 ]
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_53_39_112_begin:
+        symbol [ stil %tmp.2 39 53 57 ];
+        %tmp.2 = getv ? :stil;
+        %tmp.3 = 0;
+        %tmp.4 = eq %tmp.2 %tmp.3;
+        bf %tmp.4 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_53_39_112_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_53_39_112_true:
+        %tmp.5 = self;
+        symbol [ dim %tmp.6 39 65 68 ];
+        %tmp.6 = getv function %tmp.5 :dim;
+        %tmp.7 = lgetv %f;
+        symbol [ f %tmp.7 39 69 70 ];
+        %tmp.8 = 42;
+        %tmp.9 = invoke %tmp.5 %tmp.6(%tmp.7, %tmp.8);
+        push %tmp.9;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_53_39_112_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_53_39_112_else_false:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_79_39_104_begin:
+        symbol [ stil %tmp.11 39 79 83 ];
+        %tmp.11 = getv ? :stil;
+        %tmp.12 = 1;
+        %tmp.13 = eq %tmp.11 %tmp.12;
+        bf %tmp.13 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_79_39_104_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_79_39_104_true:
+        %tmp.14 = self;
+        symbol [ dim %tmp.15 39 91 94 ];
+        %tmp.15 = getv function %tmp.14 :dim;
+        %tmp.16 = lgetv %f;
+        symbol [ f %tmp.16 39 95 96 ];
+        %tmp.17 = 28;
+        %tmp.18 = invoke %tmp.14 %tmp.15(%tmp.16, %tmp.17);
+        push %tmp.18;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_79_39_104_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_79_39_104_else_false:
+        %tmp.19 = 0x2E2E2E;
+        push %tmp.19;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_79_39_104_end:
+        %tmp.20 = phi [%tmp.13 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_79_39_104_begin] [%tmp.18 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_79_39_104_true] [%tmp.19 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_79_39_104_else_false] [%tmp.20 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_79_39_104_end];
+        push %tmp.20;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_53_39_112_end:
+        %tmp.21 = phi [%tmp.4 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_53_39_112_begin] [%tmp.9 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_53_39_112_true] [%tmp.20 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_53_39_112_else_false] [%tmp.21 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_53_39_112_end];
+        ret %tmp.21;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_39_44_39_115_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 40; @symbol_functiondef = [ueber,40,13,18]; @symbol_return<0> = [Number,40,24,30]; ]
+    function ueber() as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_40_31_40_88_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 40 33 ]
+        %tmp.1 = self;
+        symbol [ wahl %tmp.2 40 40 44 ];
+        %tmp.2 = getv function %tmp.1 :wahl;
+        %tmp.3 = newa 4;
+        %tmp.4 = 0xFF6A00;
+        %tmp.5 = dup %tmp.3;
+        %tmp.6 = aputv %tmp.5 0 %tmp.4;
+        %tmp.7 = 0xB04A00;
+        %tmp.8 = dup %tmp.6;
+        %tmp.9 = aputv %tmp.8 1 %tmp.7;
+        %tmp.10 = 0xFF6A00;
+        %tmp.11 = dup %tmp.9;
+        %tmp.12 = aputv %tmp.11 2 %tmp.10;
+        %tmp.13 = 0x707070;
+        %tmp.14 = dup %tmp.12;
+        %tmp.15 = aputv %tmp.14 3 %tmp.13;
+        %tmp.16 = invoke %tmp.1 %tmp.2(%tmp.15);
+        ret %tmp.16;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_40_31_40_88_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 43; @symbol_functiondef = [farbe,43,13,18]; @symbol_param<0> = [sk,43,19,21]; @symbol_param<0>_type<0> = [Array,43,25,30]; @symbol_param<1> = [v,43,32,33]; @symbol_param<1>_type<0> = [Numeric,43,37,44]; @symbol_return<0> = [Number,43,50,56]; ]
+    function farbe(sk as Array, v as Numeric or Null) as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_43_57_51_4_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 44 8 ]
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_44_8_44_42_if_stmt:
+        %tmp.1 = lgetv %v;
+        symbol [ v %tmp.1 44 12 13 ];
+        %tmp.2 = null;
+        %tmp.3 = eq %tmp.1 %tmp.2;
+        bf %tmp.3 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_44_8_44_42_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_44_8_44_42_if_true:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_44_23_44_42_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 44 25 ]
+        %tmp.4 = 0x888888;
+        ret %tmp.4;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_44_23_44_42_stop:
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_44_8_44_42_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_44_8_44_42_if_end:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 45 8 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_43_57_51_4_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_43_57_51_4_stop" ]
+        %g.1 = local;
+        symbol [ g %g.1 45 12 13 ];
+        %tmp.5 = lgetv %sk;
+        symbol [ sk %tmp.5 45 16 18 ];
+        %tmp.6 = 0;
+        %tmp.7 = agetv %tmp.5 %tmp.6;
+        %tmp.8 = as %tmp.7 Array;
+        symbol [ Array %tmp.8 45 25 30 ];
+        lputv %g.1 %tmp.8;
+        symbol [ g %g.1 45 12 13 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 46 8 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_43_57_51_4_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_43_57_51_4_stop" ]
+        %f.2 = local;
+        symbol [ f %f.2 46 12 13 ];
+        %tmp.9 = lgetv %sk;
+        symbol [ sk %tmp.9 46 16 18 ];
+        %tmp.10 = 1;
+        %tmp.11 = agetv %tmp.9 %tmp.10;
+        %tmp.12 = as %tmp.11 Array;
+        symbol [ Array %tmp.12 46 25 30 ];
+        lputv %f.2 %tmp.12;
+        symbol [ f %f.2 46 12 13 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 47 8 ]
+        for @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_47_8_49_8_for_test @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_47_8_49_8_for_incr @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_47_8_49_8_for_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_47_8_49_8_for_init:
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_47_8_49_8_for_begin" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_47_8_49_8_for_end" ]
+        %i.3 = local;
+        symbol [ i %i.3 47 17 18 ];
+        %tmp.13 = lgetv %f.2;
+        symbol [ f %tmp.13 47 21 22 ];
+        symbol [ size %tmp.14 47 23 27 ];
+        %tmp.14 = getv function %tmp.13 :size;
+        %tmp.15 = invoke %tmp.13 %tmp.14();
+        %tmp.16 = 1;
+        %tmp.17 = sub %tmp.15 %tmp.16;
+        lputv %i.3 %tmp.17;
+        symbol [ i %i.3 47 17 18 ];
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_47_8_49_8_for_test:
+        %tmp.18 = lgetv %i.3;
+        symbol [ i %tmp.18 47 35 36 ];
+        %tmp.19 = 0;
+        %tmp.20 = gte %tmp.18 %tmp.19;
+        bf %tmp.20 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_47_8_49_8_for_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_47_8_49_8_for_begin:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_47_48_49_8_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 48 12 ]
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_48_12_48_52_if_stmt:
+        %tmp.21 = lgetv %v;
+        symbol [ v %tmp.21 48 16 17 ];
+        %tmp.22 = lgetv %g.1;
+        symbol [ g %tmp.22 48 21 22 ];
+        %tmp.23 = lgetv %i.3;
+        symbol [ i %tmp.23 48 23 24 ];
+        %tmp.24 = agetv %tmp.22 %tmp.23;
+        %tmp.25 = gte %tmp.21 %tmp.24;
+        bf %tmp.25 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_48_12_48_52_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_48_12_48_52_if_true:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_48_27_48_52_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 48 29 ]
+        %tmp.26 = lgetv %f.2;
+        symbol [ f %tmp.26 48 36 37 ];
+        %tmp.27 = lgetv %i.3;
+        symbol [ i %tmp.27 48 38 39 ];
+        %tmp.28 = agetv %tmp.26 %tmp.27;
+        %tmp.29 = as %tmp.28 Number;
+        symbol [ Number %tmp.29 48 44 50 ];
+        ret %tmp.29;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_48_27_48_52_stop:
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_48_12_48_52_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_48_12_48_52_if_end:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_47_48_49_8_stop:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_47_8_49_8_for_incr:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 47 ]
+        %tmp.32 = lgetv %i.3;
+        symbol [ i %tmp.32 47 43 44 ];
+        %tmp.33 = sub %tmp.32 1;
+        lputv %i.3 %tmp.33;
+        symbol [ i %i.3 47 43 44 ];
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_47_8_49_8_for_test;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_47_8_49_8_for_end:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 50 8 ]
+        %tmp.34 = lgetv %f.2;
+        symbol [ f %tmp.34 50 15 16 ];
+        %tmp.35 = 0;
+        %tmp.36 = agetv %tmp.34 %tmp.35;
+        %tmp.37 = as %tmp.36 Number;
+        symbol [ Number %tmp.37 50 23 29 ];
+        ret %tmp.37;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_43_57_51_4_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 53; @symbol_functiondef = [tr,53,13,15]; @symbol_return<0> = [Array,53,21,26]; ]
+    function tr() as Array {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_53_27_53_98_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 53 29 ]
+        %tmp.1 = newa 2;
+        %tmp.2 = newa 6;
+        %tmp.3 = 0;
+        %tmp.4 = dup %tmp.2;
+        %tmp.5 = aputv %tmp.4 0 %tmp.3;
+        %tmp.6 = 25;
+        %tmp.7 = dup %tmp.5;
+        %tmp.8 = aputv %tmp.7 1 %tmp.6;
+        %tmp.9 = 50;
+        %tmp.10 = dup %tmp.8;
+        %tmp.11 = aputv %tmp.10 2 %tmp.9;
+        %tmp.12 = 75;
+        %tmp.13 = dup %tmp.11;
+        %tmp.14 = aputv %tmp.13 3 %tmp.12;
+        %tmp.15 = 95;
+        %tmp.16 = dup %tmp.14;
+        %tmp.17 = aputv %tmp.16 4 %tmp.15;
+        %tmp.18 = 100;
+        %tmp.19 = dup %tmp.17;
+        %tmp.20 = aputv %tmp.19 5 %tmp.18;
+        %tmp.21 = dup %tmp.1;
+        %tmp.22 = aputv %tmp.21 0 %tmp.20;
+        %tmp.23 = newa 5;
+        symbol [ ROT %tmp.25 53 64 67 ];
+        %tmp.25 = getv ? :ROT;
+        %tmp.26 = dup %tmp.23;
+        %tmp.27 = aputv %tmp.26 0 %tmp.25;
+        symbol [ ORANGE %tmp.29 53 69 75 ];
+        %tmp.29 = getv ? :ORANGE;
+        %tmp.30 = dup %tmp.27;
+        %tmp.31 = aputv %tmp.30 1 %tmp.29;
+        symbol [ GRUEN %tmp.33 53 77 82 ];
+        %tmp.33 = getv ? :GRUEN;
+        %tmp.34 = dup %tmp.31;
+        %tmp.35 = aputv %tmp.34 2 %tmp.33;
+        symbol [ BLAU %tmp.37 53 84 88 ];
+        %tmp.37 = getv ? :BLAU;
+        %tmp.38 = dup %tmp.35;
+        %tmp.39 = aputv %tmp.38 3 %tmp.37;
+        symbol [ LILA %tmp.41 53 90 94 ];
+        %tmp.41 = getv ? :LILA;
+        %tmp.42 = dup %tmp.39;
+        %tmp.43 = aputv %tmp.42 4 %tmp.41;
+        %tmp.44 = dup %tmp.22;
+        %tmp.45 = aputv %tmp.44 1 %tmp.43;
+        ret %tmp.45;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_53_27_53_98_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 54; @symbol_functiondef = [bb,54,13,15]; @symbol_return<0> = [Array,54,21,26]; ]
+    function bb() as Array {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_54_27_54_88_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 54 29 ]
+        %tmp.1 = newa 2;
+        %tmp.2 = newa 5;
+        %tmp.3 = 0;
+        %tmp.4 = dup %tmp.2;
+        %tmp.5 = aputv %tmp.4 0 %tmp.3;
+        %tmp.6 = 26;
+        %tmp.7 = dup %tmp.5;
+        %tmp.8 = aputv %tmp.7 1 %tmp.6;
+        %tmp.9 = 51;
+        %tmp.10 = dup %tmp.8;
+        %tmp.11 = aputv %tmp.10 2 %tmp.9;
+        %tmp.12 = 76;
+        %tmp.13 = dup %tmp.11;
+        %tmp.14 = aputv %tmp.13 3 %tmp.12;
+        %tmp.15 = 100;
+        %tmp.16 = dup %tmp.14;
+        %tmp.17 = aputv %tmp.16 4 %tmp.15;
+        %tmp.18 = dup %tmp.1;
+        %tmp.19 = aputv %tmp.18 0 %tmp.17;
+        %tmp.20 = newa 4;
+        symbol [ ROT %tmp.22 54 60 63 ];
+        %tmp.22 = getv ? :ROT;
+        %tmp.23 = dup %tmp.20;
+        %tmp.24 = aputv %tmp.23 0 %tmp.22;
+        symbol [ ORANGE %tmp.26 54 65 71 ];
+        %tmp.26 = getv ? :ORANGE;
+        %tmp.27 = dup %tmp.24;
+        %tmp.28 = aputv %tmp.27 1 %tmp.26;
+        symbol [ GRUEN %tmp.30 54 73 78 ];
+        %tmp.30 = getv ? :GRUEN;
+        %tmp.31 = dup %tmp.28;
+        %tmp.32 = aputv %tmp.31 2 %tmp.30;
+        symbol [ BLAU %tmp.34 54 80 84 ];
+        %tmp.34 = getv ? :BLAU;
+        %tmp.35 = dup %tmp.32;
+        %tmp.36 = aputv %tmp.35 3 %tmp.34;
+        %tmp.37 = dup %tmp.19;
+        %tmp.38 = aputv %tmp.37 1 %tmp.36;
+        ret %tmp.38;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_54_27_54_88_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 55; @symbol_functiondef = [schlaf,55,13,19]; @symbol_return<0> = [Array,55,25,30]; ]
+    function schlaf() as Array {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_55_31_55_92_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 55 33 ]
+        %tmp.1 = newa 2;
+        %tmp.2 = newa 5;
+        %tmp.3 = 0;
+        %tmp.4 = dup %tmp.2;
+        %tmp.5 = aputv %tmp.4 0 %tmp.3;
+        %tmp.6 = 60;
+        %tmp.7 = dup %tmp.5;
+        %tmp.8 = aputv %tmp.7 1 %tmp.6;
+        %tmp.9 = 80;
+        %tmp.10 = dup %tmp.8;
+        %tmp.11 = aputv %tmp.10 2 %tmp.9;
+        %tmp.12 = 90;
+        %tmp.13 = dup %tmp.11;
+        %tmp.14 = aputv %tmp.13 3 %tmp.12;
+        %tmp.15 = 100;
+        %tmp.16 = dup %tmp.14;
+        %tmp.17 = aputv %tmp.16 4 %tmp.15;
+        %tmp.18 = dup %tmp.1;
+        %tmp.19 = aputv %tmp.18 0 %tmp.17;
+        %tmp.20 = newa 4;
+        symbol [ ROT %tmp.22 55 64 67 ];
+        %tmp.22 = getv ? :ROT;
+        %tmp.23 = dup %tmp.20;
+        %tmp.24 = aputv %tmp.23 0 %tmp.22;
+        symbol [ ORANGE %tmp.26 55 69 75 ];
+        %tmp.26 = getv ? :ORANGE;
+        %tmp.27 = dup %tmp.24;
+        %tmp.28 = aputv %tmp.27 1 %tmp.26;
+        symbol [ GRUEN %tmp.30 55 77 82 ];
+        %tmp.30 = getv ? :GRUEN;
+        %tmp.31 = dup %tmp.28;
+        %tmp.32 = aputv %tmp.31 2 %tmp.30;
+        symbol [ BLAU %tmp.34 55 84 88 ];
+        %tmp.34 = getv ? :BLAU;
+        %tmp.35 = dup %tmp.32;
+        %tmp.36 = aputv %tmp.35 3 %tmp.34;
+        %tmp.37 = dup %tmp.19;
+        %tmp.38 = aputv %tmp.37 1 %tmp.36;
+        ret %tmp.38;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_55_31_55_92_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 57; @symbol_functiondef = [acwr,57,13,17]; @symbol_return<0> = [Array,57,23,28]; ]
+    function acwr() as Array {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_57_29_57_93_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 57 31 ]
+        %tmp.1 = newa 2;
+        %tmp.2 = newa 5;
+        %tmp.3 = 50;
+        %tmp.4 = dup %tmp.2;
+        %tmp.5 = aputv %tmp.4 0 %tmp.3;
+        %tmp.6 = 80;
+        %tmp.7 = dup %tmp.5;
+        %tmp.8 = aputv %tmp.7 1 %tmp.6;
+        %tmp.9 = 130;
+        %tmp.10 = dup %tmp.8;
+        %tmp.11 = aputv %tmp.10 2 %tmp.9;
+        %tmp.12 = 150;
+        %tmp.13 = dup %tmp.11;
+        %tmp.14 = aputv %tmp.13 3 %tmp.12;
+        %tmp.15 = 200;
+        %tmp.16 = dup %tmp.14;
+        %tmp.17 = aputv %tmp.16 4 %tmp.15;
+        %tmp.18 = dup %tmp.1;
+        %tmp.19 = aputv %tmp.18 0 %tmp.17;
+        %tmp.20 = newa 4;
+        symbol [ BLAU %tmp.22 57 65 69 ];
+        %tmp.22 = getv ? :BLAU;
+        %tmp.23 = dup %tmp.20;
+        %tmp.24 = aputv %tmp.23 0 %tmp.22;
+        symbol [ GRUEN %tmp.26 57 71 76 ];
+        %tmp.26 = getv ? :GRUEN;
+        %tmp.27 = dup %tmp.24;
+        %tmp.28 = aputv %tmp.27 1 %tmp.26;
+        symbol [ ORANGE %tmp.30 57 78 84 ];
+        %tmp.30 = getv ? :ORANGE;
+        %tmp.31 = dup %tmp.28;
+        %tmp.32 = aputv %tmp.31 2 %tmp.30;
+        symbol [ ROT %tmp.34 57 86 89 ];
+        %tmp.34 = getv ? :ROT;
+        %tmp.35 = dup %tmp.32;
+        %tmp.36 = aputv %tmp.35 3 %tmp.34;
+        %tmp.37 = dup %tmp.19;
+        %tmp.38 = aputv %tmp.37 1 %tmp.36;
+        ret %tmp.38;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_57_29_57_93_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 58; @symbol_functiondef = [tourform,58,13,21]; @symbol_return<0> = [Array,58,27,32]; ]
+    function tourform() as Array {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_58_33_58_85_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 58 35 ]
+        %tmp.1 = newa 2;
+        %tmp.2 = newa 4;
+        %tmp.3 = 0;
+        %tmp.4 = dup %tmp.2;
+        %tmp.5 = aputv %tmp.4 0 %tmp.3;
+        %tmp.6 = 60;
+        %tmp.7 = dup %tmp.5;
+        %tmp.8 = aputv %tmp.7 1 %tmp.6;
+        %tmp.9 = 80;
+        %tmp.10 = dup %tmp.8;
+        %tmp.11 = aputv %tmp.10 2 %tmp.9;
+        %tmp.12 = 100;
+        %tmp.13 = dup %tmp.11;
+        %tmp.14 = aputv %tmp.13 3 %tmp.12;
+        %tmp.15 = dup %tmp.1;
+        %tmp.16 = aputv %tmp.15 0 %tmp.14;
+        %tmp.17 = newa 3;
+        symbol [ ORANGE %tmp.19 58 62 68 ];
+        %tmp.19 = getv ? :ORANGE;
+        %tmp.20 = dup %tmp.17;
+        %tmp.21 = aputv %tmp.20 0 %tmp.19;
+        symbol [ GRUEN %tmp.23 58 70 75 ];
+        %tmp.23 = getv ? :GRUEN;
+        %tmp.24 = dup %tmp.21;
+        %tmp.25 = aputv %tmp.24 1 %tmp.23;
+        symbol [ BLAU %tmp.27 58 77 81 ];
+        %tmp.27 = getv ? :BLAU;
+        %tmp.28 = dup %tmp.25;
+        %tmp.29 = aputv %tmp.28 2 %tmp.27;
+        %tmp.30 = dup %tmp.16;
+        %tmp.31 = aputv %tmp.30 1 %tmp.29;
+        ret %tmp.31;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_58_33_58_85_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 61; @symbol_functiondef = [last,61,13,17]; @symbol_param<0> = [lo,61,18,20]; @symbol_param<0>_type<0> = [Number,61,24,30]; @symbol_param<1> = [hi,61,33,35]; @symbol_param<1>_type<0> = [Number,61,39,45]; @symbol_return<0> = [Array,61,50,55]; ]
+    function last(lo as Number or Null, hi as Number) as Array {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_61_56_68_4_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 62 8 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_61_56_68_4_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_61_56_68_4_stop" ]
+        %o.1 = local;
+        symbol [ o %o.1 62 12 13 ];
+        %tmp.1 = lgetv %hi;
+        symbol [ hi %tmp.1 62 16 18 ];
+        %tmp.2 = 115;
+        %tmp.3 = mul %tmp.1 %tmp.2;
+        %tmp.4 = 100;
+        %tmp.5 = div %tmp.3 %tmp.4;
+        lputv %o.1 %tmp.5;
+        symbol [ o %o.1 62 12 13 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 63 8 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_61_56_68_4_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_61_56_68_4_stop" ]
+        %m.2 = local;
+        symbol [ m %m.2 63 12 13 ];
+        %tmp.6 = lgetv %hi;
+        symbol [ hi %tmp.6 63 16 18 ];
+        %tmp.7 = 13;
+        %tmp.8 = mul %tmp.6 %tmp.7;
+        %tmp.9 = 10;
+        %tmp.10 = div %tmp.8 %tmp.9;
+        lputv %m.2 %tmp.10;
+        symbol [ m %m.2 63 12 13 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 64 8 ]
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_64_8_64_35_if_stmt:
+        %tmp.11 = lgetv %o.1;
+        symbol [ o %tmp.11 64 12 13 ];
+        %tmp.12 = lgetv %hi;
+        symbol [ hi %tmp.12 64 17 19 ];
+        %tmp.13 = lte %tmp.11 %tmp.12;
+        bf %tmp.13 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_64_8_64_35_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_64_8_64_35_if_true:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_64_21_64_35_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 64 23 ]
+        %tmp.14 = lgetv %hi;
+        symbol [ hi %tmp.14 64 27 29 ];
+        %tmp.15 = 1;
+        %tmp.16 = add %tmp.14 %tmp.15;
+        lputv %o.1 %tmp.16;
+        symbol [ o %o.1 64 23 24 ];
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_64_21_64_35_stop:
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_64_8_64_35_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_64_8_64_35_if_end:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 65 8 ]
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_65_8_65_33_if_stmt:
+        %tmp.17 = lgetv %m.2;
+        symbol [ m %tmp.17 65 12 13 ];
+        %tmp.18 = lgetv %o.1;
+        symbol [ o %tmp.18 65 17 18 ];
+        %tmp.19 = lte %tmp.17 %tmp.18;
+        bf %tmp.19 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_65_8_65_33_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_65_8_65_33_if_true:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_65_20_65_33_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 65 22 ]
+        %tmp.20 = lgetv %o.1;
+        symbol [ o %tmp.20 65 26 27 ];
+        %tmp.21 = 1;
+        %tmp.22 = add %tmp.20 %tmp.21;
+        lputv %m.2 %tmp.22;
+        symbol [ m %m.2 65 22 23 ];
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_65_20_65_33_stop:
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_65_8_65_33_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_65_8_65_33_if_end:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 66 8 ]
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_8_66_103_if_stmt:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_12_66_41_begin:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_12_66_31_begin:
+        %tmp.23 = lgetv %lo;
+        symbol [ lo %tmp.23 66 12 14 ];
+        %tmp.24 = null;
+        %tmp.25 = ne %tmp.23 %tmp.24;
+        bf %tmp.25 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_8_66_103_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_26_66_31_true:
+        %tmp.26 = lgetv %lo;
+        symbol [ lo %tmp.26 66 26 28 ];
+        %tmp.27 = as %tmp.26 { (!Null) };
+        %tmp.28 = 0;
+        %tmp.29 = gt %tmp.27 %tmp.28;
+        push %tmp.29;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_26_66_31_end:
+        %tmp.30 = phi [%tmp.25 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_12_66_31_begin] [%tmp.29 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_26_66_31_true] [%tmp.30 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_26_66_31_end];
+        bf %tmp.30 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_8_66_103_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_36_66_41_true:
+        %tmp.31 = lgetv %lo;
+        symbol [ lo %tmp.31 66 36 38 ];
+        %tmp.32 = as %tmp.31 { (!Null) };
+        %tmp.33 = lgetv %hi;
+        symbol [ hi %tmp.33 66 41 43 ];
+        %tmp.34 = lt %tmp.32 %tmp.33;
+        push %tmp.34;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_36_66_41_end:
+        %tmp.35 = phi [%tmp.30 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_12_66_41_begin] [%tmp.34 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_36_66_41_true] [%tmp.35 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_36_66_41_end];
+        bf %tmp.35 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_8_66_103_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_8_66_103_if_true:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_45_66_103_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 66 47 ]
+        %tmp.36 = newa 2;
+        %tmp.37 = newa 5;
+        %tmp.38 = 0;
+        %tmp.39 = dup %tmp.37;
+        %tmp.40 = aputv %tmp.39 0 %tmp.38;
+        %tmp.41 = lgetv %lo;
+        symbol [ lo %tmp.41 66 59 61 ];
+        %tmp.42 = as %tmp.41 { (!Null) };
+        %tmp.43 = dup %tmp.40;
+        %tmp.44 = aputv %tmp.43 1 %tmp.42;
+        %tmp.45 = lgetv %hi;
+        symbol [ hi %tmp.45 66 63 65 ];
+        %tmp.46 = dup %tmp.44;
+        %tmp.47 = aputv %tmp.46 2 %tmp.45;
+        %tmp.48 = lgetv %o.1;
+        symbol [ o %tmp.48 66 67 68 ];
+        %tmp.49 = dup %tmp.47;
+        %tmp.50 = aputv %tmp.49 3 %tmp.48;
+        %tmp.51 = lgetv %m.2;
+        symbol [ m %tmp.51 66 70 71 ];
+        %tmp.52 = dup %tmp.50;
+        %tmp.53 = aputv %tmp.52 4 %tmp.51;
+        %tmp.54 = dup %tmp.36;
+        %tmp.55 = aputv %tmp.54 0 %tmp.53;
+        %tmp.56 = newa 4;
+        symbol [ BLAU %tmp.58 66 75 79 ];
+        %tmp.58 = getv ? :BLAU;
+        %tmp.59 = dup %tmp.56;
+        %tmp.60 = aputv %tmp.59 0 %tmp.58;
+        symbol [ GRUEN %tmp.62 66 81 86 ];
+        %tmp.62 = getv ? :GRUEN;
+        %tmp.63 = dup %tmp.60;
+        %tmp.64 = aputv %tmp.63 1 %tmp.62;
+        symbol [ ORANGE %tmp.66 66 88 94 ];
+        %tmp.66 = getv ? :ORANGE;
+        %tmp.67 = dup %tmp.64;
+        %tmp.68 = aputv %tmp.67 2 %tmp.66;
+        symbol [ ROT %tmp.70 66 96 99 ];
+        %tmp.70 = getv ? :ROT;
+        %tmp.71 = dup %tmp.68;
+        %tmp.72 = aputv %tmp.71 3 %tmp.70;
+        %tmp.73 = dup %tmp.55;
+        %tmp.74 = aputv %tmp.73 1 %tmp.72;
+        ret %tmp.74;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_45_66_103_stop:
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_8_66_103_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_66_8_66_103_if_end:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 67 8 ]
+        %tmp.75 = newa 2;
+        %tmp.76 = newa 4;
+        %tmp.77 = 0;
+        %tmp.78 = dup %tmp.76;
+        %tmp.79 = aputv %tmp.78 0 %tmp.77;
+        %tmp.80 = lgetv %hi;
+        symbol [ hi %tmp.80 67 20 22 ];
+        %tmp.81 = dup %tmp.79;
+        %tmp.82 = aputv %tmp.81 1 %tmp.80;
+        %tmp.83 = lgetv %o.1;
+        symbol [ o %tmp.83 67 24 25 ];
+        %tmp.84 = dup %tmp.82;
+        %tmp.85 = aputv %tmp.84 2 %tmp.83;
+        %tmp.86 = lgetv %m.2;
+        symbol [ m %tmp.86 67 27 28 ];
+        %tmp.87 = dup %tmp.85;
+        %tmp.88 = aputv %tmp.87 3 %tmp.86;
+        %tmp.89 = dup %tmp.75;
+        %tmp.90 = aputv %tmp.89 0 %tmp.88;
+        %tmp.91 = newa 3;
+        symbol [ GRUEN %tmp.93 67 32 37 ];
+        %tmp.93 = getv ? :GRUEN;
+        %tmp.94 = dup %tmp.91;
+        %tmp.95 = aputv %tmp.94 0 %tmp.93;
+        symbol [ ORANGE %tmp.97 67 39 45 ];
+        %tmp.97 = getv ? :ORANGE;
+        %tmp.98 = dup %tmp.95;
+        %tmp.99 = aputv %tmp.98 1 %tmp.97;
+        symbol [ ROT %tmp.101 67 47 50 ];
+        %tmp.101 = getv ? :ROT;
+        %tmp.102 = dup %tmp.99;
+        %tmp.103 = aputv %tmp.102 2 %tmp.101;
+        %tmp.104 = dup %tmp.90;
+        %tmp.105 = aputv %tmp.104 1 %tmp.103;
+        ret %tmp.105;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_61_56_68_4_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 71; @symbol_functiondef = [woche,71,13,18]; @symbol_param<0> = [bud,71,19,22]; @symbol_param<0>_type<0> = [Number,71,26,32]; @symbol_return<0> = [Array,71,37,42]; ]
+    function woche(bud as Number) as Array {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_71_43_73_4_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 72 8 ]
+        %tmp.1 = newa 2;
+        %tmp.2 = newa 5;
+        %tmp.3 = 0;
+        %tmp.4 = dup %tmp.2;
+        %tmp.5 = aputv %tmp.4 0 %tmp.3;
+        %tmp.6 = lgetv %bud;
+        symbol [ bud %tmp.6 72 20 23 ];
+        %tmp.7 = 85;
+        %tmp.8 = mul %tmp.6 %tmp.7;
+        %tmp.9 = 100;
+        %tmp.10 = div %tmp.8 %tmp.9;
+        %tmp.11 = dup %tmp.5;
+        %tmp.12 = aputv %tmp.11 1 %tmp.10;
+        %tmp.13 = lgetv %bud;
+        symbol [ bud %tmp.13 72 36 39 ];
+        %tmp.14 = dup %tmp.12;
+        %tmp.15 = aputv %tmp.14 2 %tmp.13;
+        %tmp.16 = lgetv %bud;
+        symbol [ bud %tmp.16 72 41 44 ];
+        %tmp.17 = 115;
+        %tmp.18 = mul %tmp.16 %tmp.17;
+        %tmp.19 = 100;
+        %tmp.20 = div %tmp.18 %tmp.19;
+        %tmp.21 = dup %tmp.15;
+        %tmp.22 = aputv %tmp.21 3 %tmp.20;
+        %tmp.23 = lgetv %bud;
+        symbol [ bud %tmp.23 72 58 61 ];
+        %tmp.24 = 13;
+        %tmp.25 = mul %tmp.23 %tmp.24;
+        %tmp.26 = 10;
+        %tmp.27 = div %tmp.25 %tmp.26;
+        %tmp.28 = dup %tmp.22;
+        %tmp.29 = aputv %tmp.28 4 %tmp.27;
+        %tmp.30 = dup %tmp.1;
+        %tmp.31 = aputv %tmp.30 0 %tmp.29;
+        %tmp.32 = newa 4;
+        symbol [ BLAU %tmp.34 72 75 79 ];
+        %tmp.34 = getv ? :BLAU;
+        %tmp.35 = dup %tmp.32;
+        %tmp.36 = aputv %tmp.35 0 %tmp.34;
+        symbol [ GRUEN %tmp.38 72 81 86 ];
+        %tmp.38 = getv ? :GRUEN;
+        %tmp.39 = dup %tmp.36;
+        %tmp.40 = aputv %tmp.39 1 %tmp.38;
+        symbol [ ORANGE %tmp.42 72 88 94 ];
+        %tmp.42 = getv ? :ORANGE;
+        %tmp.43 = dup %tmp.40;
+        %tmp.44 = aputv %tmp.43 2 %tmp.42;
+        symbol [ ROT %tmp.46 72 96 99 ];
+        %tmp.46 = getv ? :ROT;
+        %tmp.47 = dup %tmp.44;
+        %tmp.48 = aputv %tmp.47 3 %tmp.46;
+        %tmp.49 = dup %tmp.31;
+        %tmp.50 = aputv %tmp.49 1 %tmp.48;
+        ret %tmp.50;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_71_43_73_4_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 75; @symbol_functiondef = [winkel,75,13,19]; @symbol_param<0> = [sk,75,20,22]; @symbol_param<0>_type<0> = [Array,75,26,31]; @symbol_param<1> = [v,75,33,34]; @symbol_param<1>_type<0> = [Numeric,75,38,45]; @symbol_return<0> = [Number,75,50,56]; ]
+    function winkel(sk as Array, v as Numeric) as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_75_57_81_4_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 76 8 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_75_57_81_4_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_75_57_81_4_stop" ]
+        %g.1 = local;
+        symbol [ g %g.1 76 12 13 ];
+        %tmp.1 = lgetv %sk;
+        symbol [ sk %tmp.1 76 16 18 ];
+        %tmp.2 = 0;
+        %tmp.3 = agetv %tmp.1 %tmp.2;
+        %tmp.4 = as %tmp.3 Array;
+        symbol [ Array %tmp.4 76 25 30 ];
+        lputv %g.1 %tmp.4;
+        symbol [ g %g.1 76 12 13 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 77 8 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_75_57_81_4_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_75_57_81_4_stop" ]
+        %lo.2 = local;
+        symbol [ lo %lo.2 77 12 14 ];
+        %tmp.5 = lgetv %g.1;
+        symbol [ g %tmp.5 77 17 18 ];
+        %tmp.6 = 0;
+        %tmp.7 = agetv %tmp.5 %tmp.6;
+        %tmp.8 = as %tmp.7 Number;
+        symbol [ Number %tmp.8 77 25 31 ];
+        lputv %lo.2 %tmp.8;
+        symbol [ lo %lo.2 77 12 14 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 78 8 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_75_57_81_4_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_75_57_81_4_stop" ]
+        %hi.3 = local;
+        symbol [ hi %hi.3 78 12 14 ];
+        %tmp.9 = lgetv %g.1;
+        symbol [ g %tmp.9 78 17 18 ];
+        %tmp.10 = lgetv %g.1;
+        symbol [ g %tmp.10 78 19 20 ];
+        symbol [ size %tmp.11 78 21 25 ];
+        %tmp.11 = getv function %tmp.10 :size;
+        %tmp.12 = invoke %tmp.10 %tmp.11();
+        %tmp.13 = 1;
+        %tmp.14 = sub %tmp.12 %tmp.13;
+        %tmp.15 = agetv %tmp.9 %tmp.14;
+        %tmp.16 = as %tmp.15 Number;
+        symbol [ Number %tmp.16 78 36 42 ];
+        lputv %hi.3 %tmp.16;
+        symbol [ hi %hi.3 78 12 14 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 79 8 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_75_57_81_4_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_75_57_81_4_stop" ]
+        %x.4 = local;
+        symbol [ x %x.4 79 12 13 ];
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_16_79_46_begin:
+        %tmp.17 = lgetv %v;
+        symbol [ v %tmp.17 79 16 17 ];
+        %tmp.18 = lgetv %lo.2;
+        symbol [ lo %tmp.18 79 20 22 ];
+        %tmp.19 = lt %tmp.17 %tmp.18;
+        bf %tmp.19 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_16_79_46_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_16_79_46_true:
+        %tmp.20 = lgetv %lo.2;
+        symbol [ lo %tmp.20 79 25 27 ];
+        push %tmp.20;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_16_79_46_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_16_79_46_else_false:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_31_79_45_begin:
+        %tmp.21 = lgetv %v;
+        symbol [ v %tmp.21 79 31 32 ];
+        %tmp.22 = lgetv %hi.3;
+        symbol [ hi %tmp.22 79 35 37 ];
+        %tmp.23 = gt %tmp.21 %tmp.22;
+        bf %tmp.23 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_31_79_45_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_31_79_45_true:
+        %tmp.24 = lgetv %hi.3;
+        symbol [ hi %tmp.24 79 40 42 ];
+        push %tmp.24;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_31_79_45_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_31_79_45_else_false:
+        %tmp.25 = lgetv %v;
+        symbol [ v %tmp.25 79 45 46 ];
+        push %tmp.25;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_31_79_45_end:
+        %tmp.26 = phi [%tmp.23 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_31_79_45_begin] [%tmp.24 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_31_79_45_true] [%tmp.25 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_31_79_45_else_false] [%tmp.26 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_31_79_45_end];
+        push %tmp.26;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_16_79_46_end:
+        %tmp.27 = phi [%tmp.19 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_16_79_46_begin] [%tmp.20 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_16_79_46_true] [%tmp.26 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_16_79_46_else_false] [%tmp.27 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_79_16_79_46_end];
+        lputv %x.4 %tmp.27;
+        symbol [ x %x.4 79 12 13 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 80 8 ]
+        %tmp.28 = 225;
+        %tmp.29 = lgetv %x.4;
+        symbol [ x %tmp.29 80 23 24 ];
+        %tmp.30 = lgetv %lo.2;
+        symbol [ lo %tmp.30 80 27 29 ];
+        %tmp.31 = sub %tmp.29 %tmp.30;
+        symbol [ toFloat %tmp.32 80 31 38 ];
+        %tmp.32 = getv function %tmp.31 :toFloat;
+        %tmp.33 = invoke %tmp.31 %tmp.32();
+        %tmp.34 = 270.0;
+        %tmp.35 = mul %tmp.33 %tmp.34;
+        %tmp.36 = lgetv %hi.3;
+        symbol [ hi %tmp.36 80 52 54 ];
+        %tmp.37 = lgetv %lo.2;
+        symbol [ lo %tmp.37 80 57 59 ];
+        %tmp.38 = sub %tmp.36 %tmp.37;
+        %tmp.39 = div %tmp.35 %tmp.38;
+        %tmp.40 = sub %tmp.28 %tmp.39;
+        symbol [ toNumber %tmp.41 80 62 70 ];
+        %tmp.41 = getv function %tmp.40 :toNumber;
+        %tmp.42 = invoke %tmp.40 %tmp.41();
+        ret %tmp.42;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_75_57_81_4_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 83; @symbol_functiondef = [norm,83,13,17]; @symbol_param<0> = [a,83,18,19]; @symbol_param<0>_type<0> = [Number,83,23,29]; @symbol_return<0> = [Number,83,34,40]; ]
+    function norm(a as Number) as Number {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_83_41_83_75_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 83 43 ]
+        %tmp.1 = lgetv %a;
+        symbol [ a %tmp.1 83 52 53 ];
+        %tmp.2 = 360;
+        %tmp.3 = mod %tmp.1 %tmp.2;
+        %tmp.4 = 360;
+        %tmp.5 = add %tmp.3 %tmp.4;
+        %tmp.6 = 360;
+        %tmp.7 = mod %tmp.5 %tmp.6;
+        ret %tmp.7;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_83_41_83_75_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 86; @symbol_functiondef = [bogen,86,13,18]; @symbol_param<0> = [dc,86,19,21]; @symbol_param<0>_type<0> = [Graphics,86,25,33]; @symbol_param<0>_type<1> = [Dc,86,34,36]; @symbol_param<1> = [x,86,38,39]; @symbol_param<1>_type<0> = [Number,86,43,49]; @symbol_param<2> = [y,86,51,52]; @symbol_param<2>_type<0> = [Number,86,56,62]; @symbol_param<3> = [r,86,64,65]; @symbol_param<3>_type<0> = [Number,86,69,75]; @symbol_param<4> = [pen,86,77,80]; @symbol_param<4>_type<0> = [Number,86,84,90]; @symbol_param<5> = [v,86,92,93]; @symbol_param<5>_type<0> = [Numeric,86,97,104]; @symbol_param<6> = [sk,86,107,109]; @symbol_param<6>_type<0> = [Array,86,113,118]; ]
+    function bogen(dc as Graphics.Dc, x as Number, y as Number, r as Number, pen as Number, v as Numeric or Null, sk as Array) as Void {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_86_128_107_4_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 87 8 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_86_128_107_4_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_86_128_107_4_stop" ]
+        %g.1 = local;
+        symbol [ g %g.1 87 12 13 ];
+        %tmp.1 = lgetv %sk;
+        symbol [ sk %tmp.1 87 16 18 ];
+        %tmp.2 = 0;
+        %tmp.3 = agetv %tmp.1 %tmp.2;
+        %tmp.4 = as %tmp.3 Array;
+        symbol [ Array %tmp.4 87 25 30 ];
+        lputv %g.1 %tmp.4;
+        symbol [ g %g.1 87 12 13 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 88 8 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_86_128_107_4_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_86_128_107_4_stop" ]
+        %f.2 = local;
+        symbol [ f %f.2 88 12 13 ];
+        %tmp.5 = lgetv %sk;
+        symbol [ sk %tmp.5 88 16 18 ];
+        %tmp.6 = 1;
+        %tmp.7 = agetv %tmp.5 %tmp.6;
+        %tmp.8 = as %tmp.7 Array;
+        symbol [ Array %tmp.8 88 25 30 ];
+        lputv %f.2 %tmp.8;
+        symbol [ f %f.2 88 12 13 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 89 8 ]
+        %tmp.9 = lgetv %dc;
+        symbol [ dc %tmp.9 89 8 10 ];
+        symbol [ setPenWidth %tmp.10 89 11 22 ];
+        %tmp.10 = getv function %tmp.9 :setPenWidth;
+        %tmp.11 = lgetv %pen;
+        symbol [ pen %tmp.11 89 23 26 ];
+        invoke %tmp.9 %tmp.10(%tmp.11);
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 90 8 ]
+        for @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_8_96_8_for_test @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_8_96_8_for_incr @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_8_96_8_for_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_8_96_8_for_init:
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_8_96_8_for_begin" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_8_96_8_for_end" ]
+        %i.3 = local;
+        symbol [ i %i.3 90 17 18 ];
+        %tmp.12 = 0;
+        lputv %i.3 %tmp.12;
+        symbol [ i %i.3 90 17 18 ];
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_8_96_8_for_test:
+        %tmp.13 = lgetv %i.3;
+        symbol [ i %tmp.13 90 24 25 ];
+        %tmp.14 = lgetv %f.2;
+        symbol [ f %tmp.14 90 28 29 ];
+        symbol [ size %tmp.15 90 30 34 ];
+        %tmp.15 = getv function %tmp.14 :size;
+        %tmp.16 = invoke %tmp.14 %tmp.15();
+        %tmp.17 = lt %tmp.13 %tmp.16;
+        bf %tmp.17 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_8_96_8_for_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_8_96_8_for_begin:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_43_96_8_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 91 12 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_43_96_8_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_43_96_8_stop" ]
+        %a1.4 = local;
+        symbol [ a1 %a1.4 91 16 18 ];
+        %tmp.18 = self;
+        symbol [ winkel %tmp.19 91 21 27 ];
+        %tmp.19 = getv function %tmp.18 :winkel;
+        %tmp.20 = lgetv %sk;
+        symbol [ sk %tmp.20 91 28 30 ];
+        %tmp.21 = lgetv %g.1;
+        symbol [ g %tmp.21 91 32 33 ];
+        %tmp.22 = lgetv %i.3;
+        symbol [ i %tmp.22 91 34 35 ];
+        %tmp.23 = agetv %tmp.21 %tmp.22;
+        %tmp.24 = as %tmp.23 Number;
+        symbol [ Number %tmp.24 91 40 46 ];
+        %tmp.25 = invoke %tmp.18 %tmp.19(%tmp.20, %tmp.24);
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_91_51_91_63_begin:
+        %tmp.26 = lgetv %i.3;
+        symbol [ i %tmp.26 91 51 52 ];
+        %tmp.27 = 0;
+        %tmp.28 = gt %tmp.26 %tmp.27;
+        bf %tmp.28 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_91_51_91_63_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_91_51_91_63_true:
+        %tmp.29 = 2;
+        push %tmp.29;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_91_51_91_63_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_91_51_91_63_else_false:
+        %tmp.30 = 0;
+        push %tmp.30;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_91_51_91_63_end:
+        %tmp.31 = phi [%tmp.28 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_91_51_91_63_begin] [%tmp.29 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_91_51_91_63_true] [%tmp.30 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_91_51_91_63_else_false] [%tmp.31 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_91_51_91_63_end];
+        %tmp.32 = sub %tmp.25 %tmp.31;
+        lputv %a1.4 %tmp.32;
+        symbol [ a1 %a1.4 91 16 18 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 92 12 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_43_96_8_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_43_96_8_stop" ]
+        %a2.5 = local;
+        symbol [ a2 %a2.5 92 16 18 ];
+        %tmp.33 = self;
+        symbol [ winkel %tmp.34 92 21 27 ];
+        %tmp.34 = getv function %tmp.33 :winkel;
+        %tmp.35 = lgetv %sk;
+        symbol [ sk %tmp.35 92 28 30 ];
+        %tmp.36 = lgetv %g.1;
+        symbol [ g %tmp.36 92 32 33 ];
+        %tmp.37 = lgetv %i.3;
+        symbol [ i %tmp.37 92 34 35 ];
+        %tmp.38 = 1;
+        %tmp.39 = add %tmp.37 %tmp.38;
+        %tmp.40 = agetv %tmp.36 %tmp.39;
+        %tmp.41 = as %tmp.40 Number;
+        symbol [ Number %tmp.41 92 44 50 ];
+        %tmp.42 = invoke %tmp.33 %tmp.34(%tmp.35, %tmp.41);
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_92_55_92_78_begin:
+        %tmp.43 = lgetv %i.3;
+        symbol [ i %tmp.43 92 55 56 ];
+        %tmp.44 = lgetv %f.2;
+        symbol [ f %tmp.44 92 59 60 ];
+        symbol [ size %tmp.45 92 61 65 ];
+        %tmp.45 = getv function %tmp.44 :size;
+        %tmp.46 = invoke %tmp.44 %tmp.45();
+        %tmp.47 = 1;
+        %tmp.48 = sub %tmp.46 %tmp.47;
+        %tmp.49 = lt %tmp.43 %tmp.48;
+        bf %tmp.49 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_92_55_92_78_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_92_55_92_78_true:
+        %tmp.50 = 2;
+        push %tmp.50;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_92_55_92_78_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_92_55_92_78_else_false:
+        %tmp.51 = 0;
+        push %tmp.51;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_92_55_92_78_end:
+        %tmp.52 = phi [%tmp.49 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_92_55_92_78_begin] [%tmp.50 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_92_55_92_78_true] [%tmp.51 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_92_55_92_78_else_false] [%tmp.52 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_92_55_92_78_end];
+        %tmp.53 = add %tmp.42 %tmp.52;
+        lputv %a2.5 %tmp.53;
+        symbol [ a2 %a2.5 92 16 18 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 93 12 ]
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_93_12_93_41_if_stmt:
+        %tmp.54 = lgetv %a1.4;
+        symbol [ a1 %tmp.54 93 16 18 ];
+        %tmp.55 = lgetv %a2.5;
+        symbol [ a2 %tmp.55 93 21 23 ];
+        %tmp.56 = sub %tmp.54 %tmp.55;
+        %tmp.57 = 2;
+        %tmp.58 = lt %tmp.56 %tmp.57;
+        bf %tmp.58 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_93_12_93_41_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_93_12_93_41_if_true:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_93_29_93_41_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 93 31 ]
+        goto break @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_8_96_8_for_incr;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_93_29_93_41_stop:
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_93_12_93_41_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_93_12_93_41_if_end:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 94 12 ]
+        %tmp.59 = lgetv %dc;
+        symbol [ dc %tmp.59 94 12 14 ];
+        symbol [ setColor %tmp.60 94 15 23 ];
+        %tmp.60 = getv function %tmp.59 :setColor;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_94_24_94_61_begin:
+        %tmp.61 = lgetv %v;
+        symbol [ v %tmp.61 94 24 25 ];
+        %tmp.62 = null;
+        %tmp.63 = eq %tmp.61 %tmp.62;
+        bf %tmp.63 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_94_24_94_61_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_94_24_94_61_true:
+        symbol [ GRAU %tmp.65 94 36 40 ];
+        %tmp.65 = getv ? :GRAU;
+        push %tmp.65;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_94_24_94_61_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_94_24_94_61_else_false:
+        %tmp.66 = self;
+        symbol [ seg %tmp.67 94 43 46 ];
+        %tmp.67 = getv function %tmp.66 :seg;
+        %tmp.68 = lgetv %f.2;
+        symbol [ f %tmp.68 94 47 48 ];
+        %tmp.69 = lgetv %i.3;
+        symbol [ i %tmp.69 94 49 50 ];
+        %tmp.70 = agetv %tmp.68 %tmp.69;
+        %tmp.71 = as %tmp.70 Number;
+        symbol [ Number %tmp.71 94 55 61 ];
+        %tmp.72 = invoke %tmp.66 %tmp.67(%tmp.71);
+        push %tmp.72;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_94_24_94_61_end:
+        %tmp.73 = phi [%tmp.63 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_94_24_94_61_begin] [%tmp.65 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_94_24_94_61_true] [%tmp.72 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_94_24_94_61_else_false] [%tmp.73 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_94_24_94_61_end];
+        symbol [ Graphics %tmp.74 94 64 72 ];
+        %tmp.74 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.75 94 73 90 ];
+        %tmp.75 = getv %tmp.74 :COLOR_TRANSPARENT;
+        invoke %tmp.59 %tmp.60(%tmp.73, %tmp.75);
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 95 12 ]
+        %tmp.76 = lgetv %dc;
+        symbol [ dc %tmp.76 95 12 14 ];
+        symbol [ drawArc %tmp.77 95 15 22 ];
+        %tmp.77 = getv function %tmp.76 :drawArc;
+        %tmp.78 = lgetv %x;
+        symbol [ x %tmp.78 95 23 24 ];
+        %tmp.79 = lgetv %y;
+        symbol [ y %tmp.79 95 26 27 ];
+        %tmp.80 = lgetv %r;
+        symbol [ r %tmp.80 95 29 30 ];
+        symbol [ Graphics %tmp.81 95 32 40 ];
+        %tmp.81 = getm $.Toybox.Graphics;
+        symbol [ ARC_CLOCKWISE %tmp.82 95 41 54 ];
+        %tmp.82 = getv %tmp.81 :ARC_CLOCKWISE;
+        %tmp.83 = self;
+        symbol [ norm %tmp.84 95 56 60 ];
+        %tmp.84 = getv function %tmp.83 :norm;
+        %tmp.85 = lgetv %a1.4;
+        symbol [ a1 %tmp.85 95 61 63 ];
+        %tmp.86 = invoke %tmp.83 %tmp.84(%tmp.85);
+        %tmp.87 = self;
+        symbol [ norm %tmp.88 95 66 70 ];
+        %tmp.88 = getv function %tmp.87 :norm;
+        %tmp.89 = lgetv %a2.5;
+        symbol [ a2 %tmp.89 95 71 73 ];
+        %tmp.90 = invoke %tmp.87 %tmp.88(%tmp.89);
+        invoke %tmp.76 %tmp.77(%tmp.78, %tmp.79, %tmp.80, %tmp.82, %tmp.86, %tmp.90);
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_43_96_8_stop:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_8_96_8_for_incr:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 90 ]
+        %tmp.93 = lgetv %i.3;
+        symbol [ i %tmp.93 90 38 39 ];
+        %tmp.94 = add %tmp.93 1;
+        lputv %i.3 %tmp.94;
+        symbol [ i %i.3 90 38 39 ];
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_8_96_8_for_test;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_90_8_96_8_for_end:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 97 8 ]
+        %tmp.95 = lgetv %dc;
+        symbol [ dc %tmp.95 97 8 10 ];
+        symbol [ setPenWidth %tmp.96 97 11 22 ];
+        %tmp.96 = getv function %tmp.95 :setPenWidth;
+        %tmp.97 = 1;
+        invoke %tmp.95 %tmp.96(%tmp.97);
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 98 8 ]
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_98_8_106_8_if_stmt:
+        %tmp.98 = lgetv %v;
+        symbol [ v %tmp.98 98 12 13 ];
+        %tmp.99 = null;
+        %tmp.100 = ne %tmp.98 %tmp.99;
+        bf %tmp.100 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_98_8_106_8_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_98_8_106_8_if_true:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_98_23_106_8_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 99 12 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_98_23_106_8_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_98_23_106_8_stop" ]
+        %rad.6 = local;
+        symbol [ rad %rad.6 99 16 19 ];
+        symbol [ Math %tmp.101 99 22 26 ];
+        %tmp.101 = getm $.Toybox.Math;
+        symbol [ toRadians %tmp.102 99 27 36 ];
+        %tmp.102 = getv function %tmp.101 :toRadians;
+        %tmp.103 = self;
+        symbol [ winkel %tmp.104 99 37 43 ];
+        %tmp.104 = getv function %tmp.103 :winkel;
+        %tmp.105 = lgetv %sk;
+        symbol [ sk %tmp.105 99 44 46 ];
+        %tmp.106 = lgetv %v;
+        symbol [ v %tmp.106 99 48 49 ];
+        %tmp.107 = as %tmp.106 { (!Null) };
+        %tmp.108 = invoke %tmp.103 %tmp.104(%tmp.105, %tmp.107);
+        %tmp.109 = invoke %tmp.101 %tmp.102(%tmp.108);
+        lputv %rad.6 %tmp.109;
+        symbol [ rad %rad.6 99 16 19 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 100 12 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_98_23_106_8_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_98_23_106_8_stop" ]
+        %px.7 = local;
+        symbol [ px %px.7 100 16 18 ];
+        %tmp.110 = lgetv %x;
+        symbol [ x %tmp.110 100 21 22 ];
+        %tmp.111 = lgetv %r;
+        symbol [ r %tmp.111 100 26 27 ];
+        symbol [ Math %tmp.112 100 30 34 ];
+        %tmp.112 = getm $.Toybox.Math;
+        symbol [ cos %tmp.113 100 35 38 ];
+        %tmp.113 = getv function %tmp.112 :cos;
+        %tmp.114 = lgetv %rad.6;
+        symbol [ rad %tmp.114 100 39 42 ];
+        %tmp.115 = invoke %tmp.112 %tmp.113(%tmp.114);
+        %tmp.116 = mul %tmp.111 %tmp.115;
+        symbol [ toNumber %tmp.117 100 45 53 ];
+        %tmp.117 = getv function %tmp.116 :toNumber;
+        %tmp.118 = invoke %tmp.116 %tmp.117();
+        %tmp.119 = add %tmp.110 %tmp.118;
+        lputv %px.7 %tmp.119;
+        symbol [ px %px.7 100 16 18 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 101 12 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_98_23_106_8_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_98_23_106_8_stop" ]
+        %py.8 = local;
+        symbol [ py %py.8 101 16 18 ];
+        %tmp.120 = lgetv %y;
+        symbol [ y %tmp.120 101 21 22 ];
+        %tmp.121 = lgetv %r;
+        symbol [ r %tmp.121 101 26 27 ];
+        symbol [ Math %tmp.122 101 30 34 ];
+        %tmp.122 = getm $.Toybox.Math;
+        symbol [ sin %tmp.123 101 35 38 ];
+        %tmp.123 = getv function %tmp.122 :sin;
+        %tmp.124 = lgetv %rad.6;
+        symbol [ rad %tmp.124 101 39 42 ];
+        %tmp.125 = invoke %tmp.122 %tmp.123(%tmp.124);
+        %tmp.126 = mul %tmp.121 %tmp.125;
+        symbol [ toNumber %tmp.127 101 45 53 ];
+        %tmp.127 = getv function %tmp.126 :toNumber;
+        %tmp.128 = invoke %tmp.126 %tmp.127();
+        %tmp.129 = sub %tmp.120 %tmp.128;
+        lputv %py.8 %tmp.129;
+        symbol [ py %py.8 101 16 18 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 102 12 ]
+        %tmp.130 = lgetv %dc;
+        symbol [ dc %tmp.130 102 12 14 ];
+        symbol [ setColor %tmp.131 102 15 23 ];
+        %tmp.131 = getv function %tmp.130 :setColor;
+        symbol [ Graphics %tmp.132 102 24 32 ];
+        %tmp.132 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.133 102 33 44 ];
+        %tmp.133 = getv %tmp.132 :COLOR_BLACK;
+        symbol [ Graphics %tmp.134 102 46 54 ];
+        %tmp.134 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.135 102 55 72 ];
+        %tmp.135 = getv %tmp.134 :COLOR_TRANSPARENT;
+        invoke %tmp.130 %tmp.131(%tmp.133, %tmp.135);
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 103 12 ]
+        %tmp.136 = lgetv %dc;
+        symbol [ dc %tmp.136 103 12 14 ];
+        symbol [ fillCircle %tmp.137 103 15 25 ];
+        %tmp.137 = getv function %tmp.136 :fillCircle;
+        %tmp.138 = lgetv %px.7;
+        symbol [ px %tmp.138 103 26 28 ];
+        %tmp.139 = lgetv %py.8;
+        symbol [ py %tmp.139 103 30 32 ];
+        %tmp.140 = lgetv %pen;
+        symbol [ pen %tmp.140 103 34 37 ];
+        %tmp.141 = 2;
+        %tmp.142 = div %tmp.140 %tmp.141;
+        %tmp.143 = 5;
+        %tmp.144 = add %tmp.142 %tmp.143;
+        invoke %tmp.136 %tmp.137(%tmp.138, %tmp.139, %tmp.144);
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 104 12 ]
+        %tmp.145 = lgetv %dc;
+        symbol [ dc %tmp.145 104 12 14 ];
+        symbol [ setColor %tmp.146 104 15 23 ];
+        %tmp.146 = getv function %tmp.145 :setColor;
+        %tmp.147 = self;
+        symbol [ punkt %tmp.148 104 24 29 ];
+        %tmp.148 = getv function %tmp.147 :punkt;
+        %tmp.149 = self;
+        symbol [ farbe %tmp.150 104 30 35 ];
+        %tmp.150 = getv function %tmp.149 :farbe;
+        %tmp.151 = lgetv %sk;
+        symbol [ sk %tmp.151 104 36 38 ];
+        %tmp.152 = lgetv %v;
+        symbol [ v %tmp.152 104 40 41 ];
+        %tmp.153 = as %tmp.152 { (!Null) };
+        %tmp.154 = invoke %tmp.149 %tmp.150(%tmp.151, %tmp.153);
+        %tmp.155 = invoke %tmp.147 %tmp.148(%tmp.154);
+        symbol [ Graphics %tmp.156 104 45 53 ];
+        %tmp.156 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.157 104 54 71 ];
+        %tmp.157 = getv %tmp.156 :COLOR_TRANSPARENT;
+        invoke %tmp.145 %tmp.146(%tmp.155, %tmp.157);
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 105 12 ]
+        %tmp.158 = lgetv %dc;
+        symbol [ dc %tmp.158 105 12 14 ];
+        symbol [ fillCircle %tmp.159 105 15 25 ];
+        %tmp.159 = getv function %tmp.158 :fillCircle;
+        %tmp.160 = lgetv %px.7;
+        symbol [ px %tmp.160 105 26 28 ];
+        %tmp.161 = lgetv %py.8;
+        symbol [ py %tmp.161 105 30 32 ];
+        %tmp.162 = lgetv %pen;
+        symbol [ pen %tmp.162 105 34 37 ];
+        %tmp.163 = 2;
+        %tmp.164 = div %tmp.162 %tmp.163;
+        %tmp.165 = 3;
+        %tmp.166 = add %tmp.164 %tmp.165;
+        invoke %tmp.158 %tmp.159(%tmp.160, %tmp.161, %tmp.166);
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_98_23_106_8_stop:
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_98_8_106_8_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_98_8_106_8_if_end:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_86_128_107_4_stop:
+    }
+    [ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 110; @symbol_functiondef = [balken,110,13,19]; @symbol_param<0> = [dc,110,20,22]; @symbol_param<0>_type<0> = [Graphics,110,26,34]; @symbol_param<0>_type<1> = [Dc,110,35,37]; @symbol_param<1> = [x,110,39,40]; @symbol_param<1>_type<0> = [Number,110,44,50]; @symbol_param<2> = [y,110,52,53]; @symbol_param<2>_type<0> = [Number,110,57,63]; @symbol_param<3> = [bw,110,65,67]; @symbol_param<3>_type<0> = [Number,110,71,77]; @symbol_param<4> = [hoch,110,79,83]; @symbol_param<4>_type<0> = [Number,110,87,93]; @symbol_param<5> = [v,110,95,96]; @symbol_param<5>_type<0> = [Numeric,110,100,107]; @symbol_param<6> = [sk,110,110,112]; @symbol_param<6>_type<0> = [Array,110,116,121]; @symbol_param<7> = [rand,110,123,127]; @symbol_param<7>_type<0> = [Number,110,131,137]; ]
+    function balken(dc as Graphics.Dc, x as Number, y as Number, bw as Number, hoch as Number, v as Numeric or Null, sk as Array, rand as Number) as Void {
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_110_147_131_4_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 111 8 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_110_147_131_4_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_110_147_131_4_stop" ]
+        %g.1 = local;
+        symbol [ g %g.1 111 12 13 ];
+        %tmp.1 = lgetv %sk;
+        symbol [ sk %tmp.1 111 16 18 ];
+        %tmp.2 = 0;
+        %tmp.3 = agetv %tmp.1 %tmp.2;
+        %tmp.4 = as %tmp.3 Array;
+        symbol [ Array %tmp.4 111 25 30 ];
+        lputv %g.1 %tmp.4;
+        symbol [ g %g.1 111 12 13 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 112 8 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_110_147_131_4_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_110_147_131_4_stop" ]
+        %f.2 = local;
+        symbol [ f %f.2 112 12 13 ];
+        %tmp.5 = lgetv %sk;
+        symbol [ sk %tmp.5 112 16 18 ];
+        %tmp.6 = 1;
+        %tmp.7 = agetv %tmp.5 %tmp.6;
+        %tmp.8 = as %tmp.7 Array;
+        symbol [ Array %tmp.8 112 25 30 ];
+        lputv %f.2 %tmp.8;
+        symbol [ f %f.2 112 12 13 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 113 8 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_110_147_131_4_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_110_147_131_4_stop" ]
+        %lo.3 = local;
+        symbol [ lo %lo.3 113 12 14 ];
+        %tmp.9 = lgetv %g.1;
+        symbol [ g %tmp.9 113 17 18 ];
+        %tmp.10 = 0;
+        %tmp.11 = agetv %tmp.9 %tmp.10;
+        %tmp.12 = as %tmp.11 Number;
+        symbol [ Number %tmp.12 113 25 31 ];
+        lputv %lo.3 %tmp.12;
+        symbol [ lo %lo.3 113 12 14 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 114 8 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_110_147_131_4_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_110_147_131_4_stop" ]
+        %hi.4 = local;
+        symbol [ hi %hi.4 114 12 14 ];
+        %tmp.13 = lgetv %g.1;
+        symbol [ g %tmp.13 114 17 18 ];
+        %tmp.14 = lgetv %g.1;
+        symbol [ g %tmp.14 114 19 20 ];
+        symbol [ size %tmp.15 114 21 25 ];
+        %tmp.15 = getv function %tmp.14 :size;
+        %tmp.16 = invoke %tmp.14 %tmp.15();
+        %tmp.17 = 1;
+        %tmp.18 = sub %tmp.16 %tmp.17;
+        %tmp.19 = agetv %tmp.13 %tmp.18;
+        %tmp.20 = as %tmp.19 Number;
+        symbol [ Number %tmp.20 114 36 42 ];
+        lputv %hi.4 %tmp.20;
+        symbol [ hi %hi.4 114 12 14 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 115 8 ]
+        for @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_8_121_8_for_test @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_8_121_8_for_incr @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_8_121_8_for_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_8_121_8_for_init:
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_8_121_8_for_begin" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_8_121_8_for_end" ]
+        %i.5 = local;
+        symbol [ i %i.5 115 17 18 ];
+        %tmp.21 = 0;
+        lputv %i.5 %tmp.21;
+        symbol [ i %i.5 115 17 18 ];
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_8_121_8_for_test:
+        %tmp.22 = lgetv %i.5;
+        symbol [ i %tmp.22 115 24 25 ];
+        %tmp.23 = lgetv %f.2;
+        symbol [ f %tmp.23 115 28 29 ];
+        symbol [ size %tmp.24 115 30 34 ];
+        %tmp.24 = getv function %tmp.23 :size;
+        %tmp.25 = invoke %tmp.23 %tmp.24();
+        %tmp.26 = lt %tmp.22 %tmp.25;
+        bf %tmp.26 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_8_121_8_for_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_8_121_8_for_begin:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_43_121_8_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 116 12 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_43_121_8_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_43_121_8_stop" ]
+        %x1.6 = local;
+        symbol [ x1 %x1.6 116 16 18 ];
+        %tmp.27 = lgetv %x;
+        symbol [ x %tmp.27 116 21 22 ];
+        %tmp.28 = lgetv %bw;
+        symbol [ bw %tmp.28 116 26 28 ];
+        %tmp.29 = lgetv %g.1;
+        symbol [ g %tmp.29 116 33 34 ];
+        %tmp.30 = lgetv %i.5;
+        symbol [ i %tmp.30 116 35 36 ];
+        %tmp.31 = agetv %tmp.29 %tmp.30;
+        %tmp.32 = as %tmp.31 Number;
+        symbol [ Number %tmp.32 116 41 47 ];
+        %tmp.33 = lgetv %lo.3;
+        symbol [ lo %tmp.33 116 51 53 ];
+        %tmp.34 = sub %tmp.32 %tmp.33;
+        %tmp.35 = mul %tmp.28 %tmp.34;
+        %tmp.36 = lgetv %hi.4;
+        symbol [ hi %tmp.36 116 58 60 ];
+        %tmp.37 = lgetv %lo.3;
+        symbol [ lo %tmp.37 116 63 65 ];
+        %tmp.38 = sub %tmp.36 %tmp.37;
+        %tmp.39 = div %tmp.35 %tmp.38;
+        %tmp.40 = add %tmp.27 %tmp.39;
+        lputv %x1.6 %tmp.40;
+        symbol [ x1 %x1.6 116 16 18 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 117 12 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_43_121_8_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_43_121_8_stop" ]
+        %x2.7 = local;
+        symbol [ x2 %x2.7 117 16 18 ];
+        %tmp.41 = lgetv %x;
+        symbol [ x %tmp.41 117 21 22 ];
+        %tmp.42 = lgetv %bw;
+        symbol [ bw %tmp.42 117 26 28 ];
+        %tmp.43 = lgetv %g.1;
+        symbol [ g %tmp.43 117 33 34 ];
+        %tmp.44 = lgetv %i.5;
+        symbol [ i %tmp.44 117 35 36 ];
+        %tmp.45 = 1;
+        %tmp.46 = add %tmp.44 %tmp.45;
+        %tmp.47 = agetv %tmp.43 %tmp.46;
+        %tmp.48 = as %tmp.47 Number;
+        symbol [ Number %tmp.48 117 45 51 ];
+        %tmp.49 = lgetv %lo.3;
+        symbol [ lo %tmp.49 117 55 57 ];
+        %tmp.50 = sub %tmp.48 %tmp.49;
+        %tmp.51 = mul %tmp.42 %tmp.50;
+        %tmp.52 = lgetv %hi.4;
+        symbol [ hi %tmp.52 117 62 64 ];
+        %tmp.53 = lgetv %lo.3;
+        symbol [ lo %tmp.53 117 67 69 ];
+        %tmp.54 = sub %tmp.52 %tmp.53;
+        %tmp.55 = div %tmp.51 %tmp.54;
+        %tmp.56 = add %tmp.41 %tmp.55;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_117_75_117_98_begin:
+        %tmp.57 = lgetv %i.5;
+        symbol [ i %tmp.57 117 75 76 ];
+        %tmp.58 = lgetv %f.2;
+        symbol [ f %tmp.58 117 79 80 ];
+        symbol [ size %tmp.59 117 81 85 ];
+        %tmp.59 = getv function %tmp.58 :size;
+        %tmp.60 = invoke %tmp.58 %tmp.59();
+        %tmp.61 = 1;
+        %tmp.62 = sub %tmp.60 %tmp.61;
+        %tmp.63 = lt %tmp.57 %tmp.62;
+        bf %tmp.63 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_117_75_117_98_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_117_75_117_98_true:
+        %tmp.64 = 2;
+        push %tmp.64;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_117_75_117_98_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_117_75_117_98_else_false:
+        %tmp.65 = 0;
+        push %tmp.65;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_117_75_117_98_end:
+        %tmp.66 = phi [%tmp.63 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_117_75_117_98_begin] [%tmp.64 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_117_75_117_98_true] [%tmp.65 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_117_75_117_98_else_false] [%tmp.66 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_117_75_117_98_end];
+        %tmp.67 = sub %tmp.56 %tmp.66;
+        lputv %x2.7 %tmp.67;
+        symbol [ x2 %x2.7 117 16 18 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 118 12 ]
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_118_12_118_38_if_stmt:
+        %tmp.68 = lgetv %x2.7;
+        symbol [ x2 %tmp.68 118 16 18 ];
+        %tmp.69 = lgetv %x1.6;
+        symbol [ x1 %tmp.69 118 22 24 ];
+        %tmp.70 = lte %tmp.68 %tmp.69;
+        bf %tmp.70 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_118_12_118_38_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_118_12_118_38_if_true:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_118_26_118_38_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 118 28 ]
+        goto break @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_8_121_8_for_incr;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_118_26_118_38_stop:
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_118_12_118_38_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_118_12_118_38_if_end:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 119 12 ]
+        %tmp.71 = lgetv %dc;
+        symbol [ dc %tmp.71 119 12 14 ];
+        symbol [ setColor %tmp.72 119 15 23 ];
+        %tmp.72 = getv function %tmp.71 :setColor;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_119_24_119_61_begin:
+        %tmp.73 = lgetv %v;
+        symbol [ v %tmp.73 119 24 25 ];
+        %tmp.74 = null;
+        %tmp.75 = eq %tmp.73 %tmp.74;
+        bf %tmp.75 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_119_24_119_61_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_119_24_119_61_true:
+        symbol [ GRAU %tmp.77 119 36 40 ];
+        %tmp.77 = getv ? :GRAU;
+        push %tmp.77;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_119_24_119_61_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_119_24_119_61_else_false:
+        %tmp.78 = self;
+        symbol [ seg %tmp.79 119 43 46 ];
+        %tmp.79 = getv function %tmp.78 :seg;
+        %tmp.80 = lgetv %f.2;
+        symbol [ f %tmp.80 119 47 48 ];
+        %tmp.81 = lgetv %i.5;
+        symbol [ i %tmp.81 119 49 50 ];
+        %tmp.82 = agetv %tmp.80 %tmp.81;
+        %tmp.83 = as %tmp.82 Number;
+        symbol [ Number %tmp.83 119 55 61 ];
+        %tmp.84 = invoke %tmp.78 %tmp.79(%tmp.83);
+        push %tmp.84;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_119_24_119_61_end:
+        %tmp.85 = phi [%tmp.75 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_119_24_119_61_begin] [%tmp.77 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_119_24_119_61_true] [%tmp.84 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_119_24_119_61_else_false] [%tmp.85 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_119_24_119_61_end];
+        symbol [ Graphics %tmp.86 119 64 72 ];
+        %tmp.86 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.87 119 73 90 ];
+        %tmp.87 = getv %tmp.86 :COLOR_TRANSPARENT;
+        invoke %tmp.71 %tmp.72(%tmp.85, %tmp.87);
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 120 12 ]
+        %tmp.88 = lgetv %dc;
+        symbol [ dc %tmp.88 120 12 14 ];
+        symbol [ fillRectangle %tmp.89 120 15 28 ];
+        %tmp.89 = getv function %tmp.88 :fillRectangle;
+        %tmp.90 = lgetv %x1.6;
+        symbol [ x1 %tmp.90 120 29 31 ];
+        %tmp.91 = lgetv %y;
+        symbol [ y %tmp.91 120 33 34 ];
+        %tmp.92 = lgetv %x2.7;
+        symbol [ x2 %tmp.92 120 36 38 ];
+        %tmp.93 = lgetv %x1.6;
+        symbol [ x1 %tmp.93 120 41 43 ];
+        %tmp.94 = sub %tmp.92 %tmp.93;
+        %tmp.95 = lgetv %hoch;
+        symbol [ hoch %tmp.95 120 45 49 ];
+        invoke %tmp.88 %tmp.89(%tmp.90, %tmp.91, %tmp.94, %tmp.95);
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_43_121_8_stop:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_8_121_8_for_incr:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 115 ]
+        %tmp.98 = lgetv %i.5;
+        symbol [ i %tmp.98 115 38 39 ];
+        %tmp.99 = add %tmp.98 1;
+        lputv %i.5 %tmp.99;
+        symbol [ i %i.5 115 38 39 ];
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_8_121_8_for_test;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_115_8_121_8_for_end:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 122 8 ]
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_122_8_130_8_if_stmt:
+        %tmp.100 = lgetv %v;
+        symbol [ v %tmp.100 122 12 13 ];
+        %tmp.101 = null;
+        %tmp.102 = ne %tmp.100 %tmp.101;
+        bf %tmp.102 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_122_8_130_8_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_122_8_130_8_if_true:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_122_23_130_8_start:
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 123 12 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_122_23_130_8_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_122_23_130_8_stop" ]
+        %vv.8 = local;
+        symbol [ vv %vv.8 123 16 18 ];
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_21_123_51_begin:
+        %tmp.103 = lgetv %v;
+        symbol [ v %tmp.103 123 21 22 ];
+        %tmp.104 = as %tmp.103 { (!Null) };
+        %tmp.105 = lgetv %lo.3;
+        symbol [ lo %tmp.105 123 25 27 ];
+        %tmp.106 = lt %tmp.104 %tmp.105;
+        bf %tmp.106 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_21_123_51_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_21_123_51_true:
+        %tmp.107 = lgetv %lo.3;
+        symbol [ lo %tmp.107 123 30 32 ];
+        push %tmp.107;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_21_123_51_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_21_123_51_else_false:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_36_123_50_begin:
+        %tmp.108 = lgetv %v;
+        symbol [ v %tmp.108 123 36 37 ];
+        %tmp.109 = as %tmp.108 { (!Null) };
+        %tmp.110 = lgetv %hi.4;
+        symbol [ hi %tmp.110 123 40 42 ];
+        %tmp.111 = gt %tmp.109 %tmp.110;
+        bf %tmp.111 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_36_123_50_else_false;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_36_123_50_true:
+        %tmp.112 = lgetv %hi.4;
+        symbol [ hi %tmp.112 123 45 47 ];
+        push %tmp.112;
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_36_123_50_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_36_123_50_else_false:
+        %tmp.113 = lgetv %v;
+        symbol [ v %tmp.113 123 50 51 ];
+        %tmp.114 = as %tmp.113 { (!Null) };
+        push %tmp.114;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_36_123_50_end:
+        %tmp.115 = phi [%tmp.111 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_36_123_50_begin] [%tmp.112 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_36_123_50_true] [%tmp.114 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_36_123_50_else_false] [%tmp.115 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_36_123_50_end];
+        push %tmp.115;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_21_123_51_end:
+        %tmp.116 = phi [%tmp.106 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_21_123_51_begin] [%tmp.107 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_21_123_51_true] [%tmp.115 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_21_123_51_else_false] [%tmp.116 @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_123_21_123_51_end];
+        lputv %vv.8 %tmp.116;
+        symbol [ vv %vv.8 123 16 18 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 124 12 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_122_23_130_8_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_122_23_130_8_stop" ]
+        %px.9 = local;
+        symbol [ px %px.9 124 16 18 ];
+        %tmp.117 = lgetv %x;
+        symbol [ x %tmp.117 124 21 22 ];
+        %tmp.118 = lgetv %bw;
+        symbol [ bw %tmp.118 124 26 28 ];
+        %tmp.119 = lgetv %vv.8;
+        symbol [ vv %tmp.119 124 32 34 ];
+        %tmp.120 = lgetv %lo.3;
+        symbol [ lo %tmp.120 124 37 39 ];
+        %tmp.121 = sub %tmp.119 %tmp.120;
+        symbol [ toFloat %tmp.122 124 41 48 ];
+        %tmp.122 = getv function %tmp.121 :toFloat;
+        %tmp.123 = invoke %tmp.121 %tmp.122();
+        %tmp.124 = mul %tmp.118 %tmp.123;
+        %tmp.125 = lgetv %hi.4;
+        symbol [ hi %tmp.125 124 54 56 ];
+        %tmp.126 = lgetv %lo.3;
+        symbol [ lo %tmp.126 124 59 61 ];
+        %tmp.127 = sub %tmp.125 %tmp.126;
+        %tmp.128 = div %tmp.124 %tmp.127;
+        symbol [ toNumber %tmp.129 124 64 72 ];
+        %tmp.129 = getv function %tmp.128 :toNumber;
+        %tmp.130 = invoke %tmp.128 %tmp.129();
+        %tmp.131 = add %tmp.117 %tmp.130;
+        lputv %px.9 %tmp.131;
+        symbol [ px %px.9 124 16 18 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 125 12 ]
+        [ "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_122_23_130_8_start" "_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_122_23_130_8_stop" ]
+        %cy.10 = local;
+        symbol [ cy %cy.10 125 16 18 ];
+        %tmp.132 = lgetv %y;
+        symbol [ y %tmp.132 125 21 22 ];
+        %tmp.133 = lgetv %hoch;
+        symbol [ hoch %tmp.133 125 25 29 ];
+        %tmp.134 = 2;
+        %tmp.135 = div %tmp.133 %tmp.134;
+        %tmp.136 = add %tmp.132 %tmp.135;
+        lputv %cy.10 %tmp.136;
+        symbol [ cy %cy.10 125 16 18 ];
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 126 12 ]
+        %tmp.137 = lgetv %dc;
+        symbol [ dc %tmp.137 126 12 14 ];
+        symbol [ setColor %tmp.138 126 15 23 ];
+        %tmp.138 = getv function %tmp.137 :setColor;
+        %tmp.139 = lgetv %rand;
+        symbol [ rand %tmp.139 126 24 28 ];
+        symbol [ Graphics %tmp.140 126 30 38 ];
+        %tmp.140 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.141 126 39 56 ];
+        %tmp.141 = getv %tmp.140 :COLOR_TRANSPARENT;
+        invoke %tmp.137 %tmp.138(%tmp.139, %tmp.141);
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 127 12 ]
+        %tmp.142 = lgetv %dc;
+        symbol [ dc %tmp.142 127 12 14 ];
+        symbol [ fillCircle %tmp.143 127 15 25 ];
+        %tmp.143 = getv function %tmp.142 :fillCircle;
+        %tmp.144 = lgetv %px.9;
+        symbol [ px %tmp.144 127 26 28 ];
+        %tmp.145 = lgetv %cy.10;
+        symbol [ cy %tmp.145 127 30 32 ];
+        %tmp.146 = lgetv %hoch;
+        symbol [ hoch %tmp.146 127 34 38 ];
+        %tmp.147 = 2;
+        %tmp.148 = div %tmp.146 %tmp.147;
+        %tmp.149 = 5;
+        %tmp.150 = add %tmp.148 %tmp.149;
+        invoke %tmp.142 %tmp.143(%tmp.144, %tmp.145, %tmp.150);
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 128 12 ]
+        %tmp.151 = lgetv %dc;
+        symbol [ dc %tmp.151 128 12 14 ];
+        symbol [ setColor %tmp.152 128 15 23 ];
+        %tmp.152 = getv function %tmp.151 :setColor;
+        %tmp.153 = self;
+        symbol [ punkt %tmp.154 128 24 29 ];
+        %tmp.154 = getv function %tmp.153 :punkt;
+        %tmp.155 = self;
+        symbol [ farbe %tmp.156 128 30 35 ];
+        %tmp.156 = getv function %tmp.155 :farbe;
+        %tmp.157 = lgetv %sk;
+        symbol [ sk %tmp.157 128 36 38 ];
+        %tmp.158 = lgetv %v;
+        symbol [ v %tmp.158 128 40 41 ];
+        %tmp.159 = as %tmp.158 { (!Null) };
+        %tmp.160 = invoke %tmp.155 %tmp.156(%tmp.157, %tmp.159);
+        %tmp.161 = invoke %tmp.153 %tmp.154(%tmp.160);
+        symbol [ Graphics %tmp.162 128 45 53 ];
+        %tmp.162 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.163 128 54 71 ];
+        %tmp.163 = getv %tmp.162 :COLOR_TRANSPARENT;
+        invoke %tmp.151 %tmp.152(%tmp.161, %tmp.163);
+[ "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc" 129 12 ]
+        %tmp.164 = lgetv %dc;
+        symbol [ dc %tmp.164 129 12 14 ];
+        symbol [ fillCircle %tmp.165 129 15 25 ];
+        %tmp.165 = getv function %tmp.164 :fillCircle;
+        %tmp.166 = lgetv %px.9;
+        symbol [ px %tmp.166 129 26 28 ];
+        %tmp.167 = lgetv %cy.10;
+        symbol [ cy %tmp.167 129 30 32 ];
+        %tmp.168 = lgetv %hoch;
+        symbol [ hoch %tmp.168 129 34 38 ];
+        %tmp.169 = 2;
+        %tmp.170 = div %tmp.168 %tmp.169;
+        %tmp.171 = 3;
+        %tmp.172 = add %tmp.170 %tmp.171;
+        invoke %tmp.164 %tmp.165(%tmp.166, %tmp.167, %tmp.172);
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_122_23_130_8_stop:
+        goto @_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_122_8_130_8_if_end;
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_122_8_130_8_if_end:
+_home_user_workspace_ck_repo_garmin_zifferblatt_source_KiraSkala_mc_110_147_131_4_stop:
+    }
+}
+[ @file = "/home/user/workspace/ck-repo/garmin-zifferblatt/source/KiraSkala.mc"; @line = 1; ]
+<init> {
+}
