@@ -63,8 +63,9 @@ export function setupAuto(app, { getSetting, setSetting, macOk, callAppsScript, 
       if (v == null || v === '') continue;
       if (TEXT.has(k)) {
         const s = String(v).trim().slice(0, 40);
-        if (k === 'Sport_x' && !SPORT_OK.has(s)) continue;
-        if (k === 'Zone' && !/^Z[1-5](, Z[1-5])?$/.test(s)) continue;
+        // 07.12.2026: Off-Tag (Marc) – „Off“ als Sportart und Zone zulassen
+        if (k === 'Sport_x' && !SPORT_OK.has(s) && s !== 'Off') continue;
+        if (k === 'Zone' && !/^Z[1-5](, Z[1-5])?$/.test(s) && s !== 'Off') continue;
         if (k === 'Trainingszustand' && !ZUSTAND_OK.has(s)) continue;
         if (k === 'hrv_threshholds' && !/^\d{1,3};\d{1,3}$/.test(s)) continue;
         out[k] = s;
@@ -89,7 +90,15 @@ export function setupAuto(app, { getSetting, setSetting, macOk, callAppsScript, 
     if (!z) return { ok: false, error: 'Timeline-Zeile nicht lesbar.' };
     if (typ === 'Morgens' && [z.Garmin_Training_Readiness, z.rhr_bpm, z.sleep_hours].some((x) => num(x) > 0)) return { ok: true, uebersprungen: true, grund: 'Morgenwerte stehen schon in der Timeline.' };
     if (typ === 'Abends' && num(z.kcal_in) > 0) return { ok: true, uebersprungen: true, grund: 'Abendwerte stehen schon in der Timeline.' };
-    if (typ === 'Nach Aktivität') {
+    // 07.12.2026: Off-Tag (Marc) – nur heute, nur wenn für den Tag noch gar keine Tageslast in der Timeline steht
+    if (typ === 'Nach Aktivität' && v.Sport_x === 'Off') {
+      if (datum !== heute()) return { ok: false, error: 'Off-Tag nur für heute.' };
+      if ((num(v.load_fb_day) ?? 0) !== 0) return { ok: false, error: 'Off-Tag braucht Last 0.' };
+      const alt = String(z.load_fb_day ?? '').trim();
+      if (alt !== '') return { ok: true, uebersprungen: true, grund: num(alt) > 0 ? `Training (${alt}) steht schon in der Timeline.` : 'Off-Tag steht schon in der Timeline.' };
+      v.Zone = 'Off';
+      v.load_fb_day = '0'; v.Aerobic_TE = '0,0'; v.Anaerobic_TE = '0,0';
+    } else if (typ === 'Nach Aktivität') {
       const alt = num(z.load_fb_day) || 0, neu = num(v.load_fb_day) || 0;
       if (!(neu > 0)) return { ok: false, error: 'Tageslast fehlt.' };
       if (alt >= neu) return { ok: true, uebersprungen: true, grund: `Tageslast ${alt} steht schon in der Timeline.` };
@@ -133,7 +142,7 @@ export function setupAuto(app, { getSetting, setSetting, macOk, callAppsScript, 
           const kurz = x.typ === 'Morgens' ? [w.Garmin_Training_Readiness && `Bereitschaft ${w.Garmin_Training_Readiness}`, w.sleep_hours && `Schlaf ${w.sleep_hours} h`, w.hrv_status && `HRV ${w.hrv_status}`].filter(Boolean).join(' · ')
             : x.typ === 'Abends' ? [w.kcal_in && `${w.kcal_in} kcal`, w.deficit && `Defizit ${w.deficit}`, w.protein_g && `Eiweiß ${w.protein_g} g`].filter(Boolean).join(' · ')
             : [w.load_fb_day && `${w.load_fb_day} ESS`, w.Sport_x, w.Zone, w.fbACWR_obs && `ACWR ${w.fbACWR_obs}`].filter(Boolean).join(' · ');
-          xs.push({ id: `ok-${x.at}`, kanal: 'beide', titel: `Kira: ${NAME[x.typ] || x.typ} eingetragen`, text: `${x.datum === a.datum ? '' : x.datum + ': '}${kurz || 'ins Sheet übernommen'}.` });
+          xs.push({ id: `ok-${x.at}`, kanal: 'beide', titel: `Kira: ${w.Sport_x === 'Off' ? 'Off-Tag' : NAME[x.typ] || x.typ} eingetragen`, text: `${x.datum === a.datum ? '' : x.datum + ': '}${kurz || 'ins Sheet übernommen'}.` });
         } else if (x.art === 'plan' && !x.verworfen) xs.push({ id: `ok-${x.at}`, kanal: 'beide', titel: 'Kira: Plan angepasst', text: 'Der Plan-Vorschlag ist in der Timeline gespeichert.' });
         else if (x.art === 'wiederherstellung') xs.push({ id: `ok-${x.at}`, kanal: 'beide', titel: 'Kira: Kopplung wiederhergestellt', text: `Nach dem Server-Neustart zurückgeholt: ${(x.schluessel || []).join(', ')}.` });
       }
