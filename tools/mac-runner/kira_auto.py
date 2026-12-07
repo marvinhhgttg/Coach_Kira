@@ -3,6 +3,7 @@
 
 Wird von kira_garmin_live.py nach jeder Live-Meldung aufgerufen (gleicher Garmin-Login, eigene venv):
   formular     Morgens (≥ 15 min nach Garmins Aufwachwert), nach jeder gespeicherten Einheit, abends ab 23:30 (bis 24.11. 21:30)
+               Off-Tag ab 22:30, wenn heute keine Einheit bei Garmin steht (07.12.2026)
                → POST /api/auto/eintrag (Server prüft gegen die Timeline, trägt über onFormSubmit ein)
   sicherung    Server-Zustand (Kopplungen, Token, Einstellungen) lokal sichern; nach einem Neustart wiederherstellen
   hinweise     fällige Hinweise als Google-Tasks-Aufgabe (Liste „Coach Kira“), Push und Mac-Mitteilung
@@ -254,6 +255,33 @@ def aktivitaet(g, tag: str, w: dict, st: dict, jetzt: datetime.datetime, test: b
         st.setdefault("fehler", []).append(f"Nach Aktivität: {r.get('error')}")
 
 
+def offtag(g, tag: str, w: dict, st: dict, jetzt: datetime.datetime, test: bool) -> None:
+    """07.12.2026: Marc – ab 22:30 Off-Tag eintragen, wenn heute keine Einheit bei Garmin steht.
+    Der Server trägt nur ein, wenn für heute noch gar keine Tageslast in der Timeline steht (kein Doppel)."""
+    if (jetzt.hour, jetzt.minute) < (22, 30) or st.get("offtag") == tag:
+        return
+    if [a for a in (w.get("akt") or []) if (a.get("last") or 0) > 0]:
+        return
+    if not all(w.get(k) is not None for k in ("atl", "ctl")):
+        log(f"Off-Tag {tag}: ATL/CTL von Garmin fehlen – nicht eingetragen")
+        return
+    v: dict = {
+        "load_fb_day": 0, "Aerobic_TE": 0, "Anaerobic_TE": 0, "Sport_x": "Off", "Zone": "Off",
+        "fbATL_obs": w.get("atl"), "fbCTL_obs": w.get("ctl"), "fbACWR_obs": w.get("acwr"),
+        "garminEnduranceScore": w.get("es"), "fb_TR_obs": w.get("tr"),
+    }
+    v = {k: x for k, x in v.items() if x is not None}
+    if test:
+        print("Off-Tag", json.dumps(v, ensure_ascii=False))
+        return
+    r = api("POST", "/api/auto/eintrag", {"typ": "Nach Aktivität", "datum": tag, "werte": v})
+    log(f"Off-Tag {tag}: {json.dumps(r, ensure_ascii=False)[:200]}")
+    if r.get("ok"):
+        st["offtag"] = tag
+    else:
+        st.setdefault("fehler", []).append(f"Off-Tag: {r.get('error')}")
+
+
 KAL = ("calories", "totalcalories", "caloriesconsumed", "energy")
 
 
@@ -454,7 +482,7 @@ def lauf(g, tag: str, w: dict | None, test: bool = False) -> None:
     except Exception as e:
         log(f"Sicherung: {e}")
     if w and g is not None:
-        for f in (morgens, aktivitaet):
+        for f in (morgens, aktivitaet, offtag):
             try:
                 f(g, tag, w, st, jetzt, test)
             except Exception as e:
