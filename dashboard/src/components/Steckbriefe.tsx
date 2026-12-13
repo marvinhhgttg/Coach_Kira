@@ -4,6 +4,7 @@ import { KiraFazit, fazitAusCache } from './KiraFazit';
 import { Hinweis, Kz, Laedt } from './AnalysenTraining';
 import { useGarminTage, type GarminAkt, type GarminTage } from '../lib/garmin';
 import { fetchChartData } from '../lib/api';
+import { SERVER_BASE } from '../lib/cloudLLM';
 import { jahresberichtDaten, jahresberichtFakten, jahresberichtHtml, JB_CSS, type Zeitreihen } from '../lib/jahresbericht';
 import { rekorde, GRUPPEN } from '../lib/rekorde';
 const GLAB: Record<string, string> = Object.fromEntries(GRUPPEN.map((g) => [g.id, g.label]));
@@ -21,11 +22,26 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,t
 .faz{background:#f6f7f9;border-radius:6px;padding:10px 12px;white-space:pre-wrap}.neu{color:#15803d;font-weight:600}.foot{margin-top:18px;color:#888;font-size:9.5px}
 svg text{font-size:9px;fill:#555}@media print{body{padding:10mm 12mm}h2{break-after:avoid}.k,tr{break-inside:avoid}}@page{size:A4;margin:0}
 `;
+// 13.12.2026: In den Apps (WKWebView) gibt es kein leeres Druckfenster (macOS-Fehler -50) →
+// Bericht kurz auf dem Server ablegen und im Standardbrowser öffnen, dort kommt der Druckdialog.
+const IN_APP = typeof window !== 'undefined' && !!((window as any).webkit?.messageHandlers?.kiraMac || (window as any).webkit?.messageHandlers?.kira);
 export function drucken(titel: string, html: string, extraCss = '') {
+  const doc = `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titel)}</title><style>${CSS}${extraCss}</style></head><body>${html}<div class="foot">Coach Kira · erstellt ${new Date().toLocaleString('de-DE')} · Daten: Garmin Connect und Coach-Kira-Sheet</div><script>setTimeout(()=>print(),400)<\/script></body></html>`;
+  if (IN_APP) { druckenUeberBrowser(doc); return; }
   const w = window.open('', '_blank');
   if (!w) { alert('Bitte Pop-ups für coachkira.pplx.app erlauben.'); return; }
-  w.document.write(`<!doctype html><html lang="de"><head><meta charset="utf-8"><title>${esc(titel)}</title><style>${CSS}${extraCss}</style></head><body>${html}<div class="foot">Coach Kira · erstellt ${new Date().toLocaleString('de-DE')} · Daten: Garmin Connect und Coach-Kira-Sheet</div><script>setTimeout(()=>print(),400)<\/script></body></html>`);
+  w.document.write(doc);
   w.document.close();
+}
+async function druckenUeberBrowser(doc: string) {
+  try {
+    const r = await fetch(`${SERVER_BASE}/api/druck`, { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: doc, cache: 'no-store' });
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j?.id) throw new Error(j?.error || `HTTP ${r.status}`);
+    window.open(new URL(`${SERVER_BASE}/api/druck/${j.id}`, window.location.href).href, '_blank');
+  } catch (e) {
+    alert(`PDF in der App nicht möglich (${e instanceof Error ? e.message : e}). Bitte das Cockpit im Browser öffnen.`);
+  }
 }
 /** Einfache Balken als SVG (für den Druck). */
 function svgBalken(xs: { lab: string; v: number }[], einheit: string, farbe = '#2563eb') {

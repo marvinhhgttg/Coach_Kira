@@ -11,6 +11,7 @@ import { setupLokalRelay } from './server/lokal_relay.mjs';
 import { setupEinstellungen } from './server/einstellungen.mjs';
 import { setupWochenplan } from './server/wochenplan.mjs';
 import { setupZugang } from './server/zugang.mjs';
+import { setupDruck } from './server/druck.mjs';
 import { setupRechenkern } from './server/rechenkern_api.mjs';
 import { setupAuto } from './server/auto.mjs';
 
@@ -214,6 +215,7 @@ app.use((req, _res, next) => {
 });
 
 const zugang = setupZugang(app, { getSetting, setSetting, isAuthed, browserOk, scriptUrl: APPS_SCRIPT_URL, aktiv: !INSTANZ_V2 });
+setupDruck(app, { aktiv: !INSTANZ_V2 });
 
 app.get('/api/auth/status', (req, res) => {
   res.json({

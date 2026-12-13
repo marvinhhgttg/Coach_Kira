@@ -52,6 +52,8 @@ const REGELN = [
   ['*', /^\/api\/wochenplan$/, 'cockpit'],
   // Etappe 6: der Formel-Abgleich kostet Rechenzeit → nur Sitzung oder Mac (chartData, votum, soll bleiben lesbar wie das Apps Script)
   ['GET', /^\/api\/rechenkern\/abgleich$/, 'gemischt'],
+  // 13.12.2026: Druckansicht für die Apps – ablegen nur mit Sitzung, abrufen per zufälliger ID
+  ['POST', /^\/api\/druck$/, 'cockpit'],
 ];
 
 function klasse(method, pfad) {
