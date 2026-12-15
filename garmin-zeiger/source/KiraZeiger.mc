@@ -290,8 +290,9 @@ class KiraZeiger extends WatchUi.WatchFace {
     }
 
     function votumRing(dc as Graphics.Dc, cx as Number, cy as Number, stufe as String, vote as String, lo as Number?, hi as Number?, ist as Number?, heute as Boolean) as Void {
-        var r = cx - 5;
-        dc.setPenWidth(6);
+        // 15.12.2026: Marc – Ring etwas breiter (6 → 9 px), Außenkante bleibt am Rand
+        var r = cx - 6;
+        dc.setPenWidth(9);
         if (!heute || (stufe.length() == 0 && vote.length() == 0)) {
             dc.setColor(0x303030, Graphics.COLOR_TRANSPARENT);
             dc.drawCircle(cx, cy, r);
@@ -310,15 +311,15 @@ class KiraZeiger extends WatchUi.WatchFace {
         if (a > 1.005) {
             var b = a - 1.0;
             // zweite Runde gleich breit, direkt innen daneben (1 px Abstand)
-            dc.setPenWidth(6);
+            dc.setPenWidth(9);
             dc.setColor(KiraSkala.ueber(), Graphics.COLOR_TRANSPARENT);
-            if (b >= 0.999) { dc.drawCircle(cx, cy, r - 7); }
-            else { dc.drawArc(cx, cy, r - 7, Graphics.ARC_CLOCKWISE, 90, 90 - (b * 360).toNumber()); }
+            if (b >= 0.999) { dc.drawCircle(cx, cy, r - 10); }
+            else { dc.drawArc(cx, cy, r - 10, Graphics.ARC_CLOCKWISE, 90, 90 - (b * 360).toNumber()); }
         }
         if (lo != null && hi != null && hi > 0 && lo > 0 && lo < hi) {
             var w = Math.PI * 2 * lo / hi;
-            var r1 = r + 3;
-            var r2 = r - 11;
+            var r1 = r + 4;
+            var r2 = r - 15;
             dc.setPenWidth(3);
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
             dc.drawLine(cx + (r1 * Math.sin(w)).toNumber(), cy - (r1 * Math.cos(w)).toNumber(), cx + (r2 * Math.sin(w)).toNumber(), cy - (r2 * Math.cos(w)).toNumber());
@@ -379,7 +380,7 @@ class KiraZeiger extends WatchUi.WatchFace {
         for (var i = 0; i < 12; i++) {
             if (i == 3 || i == 9) { continue; }   // 3 und 9 Uhr: dort sitzen die Ringe
             var a = i * Math.PI / 6;
-            var r1 = cx - 18;
+            var r1 = cx - 21;   // 15.12.2026: 3 px Platz für den breiteren Votum-Ring
             var r2 = (i % 3 == 0) ? cx - 40 : cx - 32;
             dc.setColor(0xE0E0E0, Graphics.COLOR_TRANSPARENT);
             dc.setPenWidth(i % 3 == 0 ? 5 : 3);
