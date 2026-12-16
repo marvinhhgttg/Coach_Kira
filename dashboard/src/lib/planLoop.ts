@@ -152,8 +152,17 @@ export async function runPlanLoop(args: {
   const rounds: LoopRound[] = [];
   for (let r = 1; r <= MAX_ROUNDS; r++) {
     onProgress?.(`Runde ${r}/${MAX_ROUNDS}: Kira plant…`);
-    const text = await llm(msgs);
-    const j = parseJsonLoose<{ summary?: string; days?: { date: string; load: number; zone: string; why?: string; sport?: string; training?: string; alt?: string; lang_h?: number; es_effekt?: number }[] }>(text);
+    // 16.12.2026: Bricht eine Korrekturrunde ab (Zeitlimit, Schleife, kaputtes JSON), gilt die beste bisherige Runde
+    let text: string;
+    let j: { summary?: string; days?: { date: string; load: number; zone: string; why?: string; sport?: string; training?: string; alt?: string; lang_h?: number; es_effekt?: number }[] };
+    try {
+      text = await llm(msgs);
+      j = parseJsonLoose(text);
+    } catch (e) {
+      if (!rounds.length) throw e;
+      onProgress?.(`Runde ${r}/${MAX_ROUNDS} abgebrochen – beste Vorrunde wird verwendet.`);
+      break;
+    }
     const byDate = new Map((j.days || []).map((x) => [x.date, x]));
     const loads = days.map((d, i) => {
       const x = byDate.get(d.date);

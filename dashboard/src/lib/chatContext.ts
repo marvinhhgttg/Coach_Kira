@@ -257,19 +257,37 @@ export async function ollamaAufruf(
       if (Date.now() - start > 25 * 60 * 1000) throw new Error('Der Mac hat nach 25 min nicht geantwortet.');
     }
   }
-  const res = await fetch(`${ollamaBasis}/api/chat`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...body, stream: true }),
-  });
-  if (!res.ok || !res.body) throw new Error(`Ollama HTTP ${res.status}`);
+  // 16.12.2026: Zeitlimit (15 min) und Abbruch bei Leerlauf-Schleife (nur noch Leerzeichen/Zeilenumbrüche)
+  const ctl = new AbortController();
+  const LIMIT_MS = 15 * 60 * 1000;
+  let grund = '';
+  const uhr = setTimeout(() => { grund = 'Das lokale Modell hat nach 15 min nicht fertig geantwortet – abgebrochen.'; ctl.abort(); }, LIMIT_MS);
+  let res: Response;
+  try {
+    res = await fetch(`${ollamaBasis}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...body, stream: true }),
+      signal: ctl.signal,
+    });
+  } catch (e) {
+    clearTimeout(uhr);
+    throw new Error(grund || (e instanceof Error ? e.message : String(e)));
+  }
+  if (!res.ok || !res.body) { clearTimeout(uhr); throw new Error(`Ollama HTTP ${res.status}`); }
   const reader = res.body.getReader();
   const dec = new TextDecoder();
   let buf = '';
   let text = '';
   let tokPerS: number | null = null;
   for (;;) {
-    const { value, done } = await reader.read();
+    let value: Uint8Array | undefined, done = false;
+    try {
+      ({ value, done } = await reader.read());
+    } catch (e) {
+      clearTimeout(uhr);
+      throw new Error(grund || (e instanceof Error ? e.message : String(e)));
+    }
     if (done) break;
     buf += dec.decode(value, { stream: true });
     let nl: number;
@@ -283,10 +301,17 @@ export async function ollamaAufruf(
       if (piece) {
         text += piece;
         onToken?.(text);
+        if (text.length > 600 && /\s{500,}$/.test(text)) {
+          grund = 'Das lokale Modell hing in einer Leerlauf-Schleife – abgebrochen.';
+          clearTimeout(uhr);
+          ctl.abort();
+          throw new Error(grund);
+        }
       }
       if (j.done && j.eval_count && j.eval_duration) tokPerS = Math.round((j.eval_count / (j.eval_duration / 1e9)) * 10) / 10;
     }
   }
+  clearTimeout(uhr);
   return { text, tokPerS };
 }
 /** Aktuell genutzte Ollama-Adresse (nach erfolgreicher Prüfung). */

@@ -38,7 +38,8 @@ export async function ollamaChat(messages: LlmMsg[], opts: KiOpts = {}): Promise
       think: false,
       keep_alive: '30m',
       ...(opts.format ? { format: opts.format } : {}),
-      options: { temperature: opts.temperature ?? 0.3, num_ctx: opts.numCtx ?? 16384 },
+      // 16.12.2026: Längengrenze – JSON-Ausgaben liefen sonst endlos (Wochenplan hing > 30 min in Runde 2)
+      options: { temperature: opts.temperature ?? 0.3, num_ctx: opts.numCtx ?? 16384, num_predict: 6144 },
       messages,
     },
     opts.onToken,
